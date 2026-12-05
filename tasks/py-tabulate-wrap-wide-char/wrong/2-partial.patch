@@ -1,0 +1,13 @@
+diff --git a/tabulate/__init__.py b/tabulate/__init__.py
+index b9f9f56..f418baa 100644
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -2739,6 +2739,8 @@ class _CustomTextWrap(textwrap.TextWrapper):
+             stripped_chunk = _strip_ansi(chunk)
+             while i <= len(stripped_chunk) and self._len(stripped_chunk[:i]) <= space_left:
+                 i = i + 1
++            if _ansi_codes.search(chunk) is None:
++                i = max(i, 2)
+             # Consider escape codes when breaking words up
+             total_escape_len = 0
+             last_group = 0

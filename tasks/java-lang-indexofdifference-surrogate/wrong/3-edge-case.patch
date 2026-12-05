@@ -1,0 +1,31 @@
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index 4cc5ab7..ac7154f 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -3002,6 +3002,10 @@ public static int indexOfDifference(final CharSequence... css) {
+                 break;
+             }
+         }
++        if (firstDiff > 0 && Character.isLowSurrogate(css[0].charAt(firstDiff))
++                && Character.isHighSurrogate(css[0].charAt(firstDiff - 1))) {
++            firstDiff--;
++        }
+         if (firstDiff == -1 && shortestStrLen != longestStrLen) {
+             // we compared all of the characters up to the length of the
+             // shortest string and didn't find a match, but the string lengths
+@@ -3039,6 +3043,15 @@ public static int indexOfDifference(final CharSequence cs1, final CharSequence c
+         if (cs1 == cs2) {
+             return INDEX_NOT_FOUND;
+         }
++        if (cs1 != null || cs2 != null) {
++            final String s1 = cs1.toString();
++            final String s2 = cs2.toString();
++            int k = 0;
++            while (k < s1.length() && k < s2.length() && s1.codePointAt(k) == s2.codePointAt(k)) {
++                k += Character.charCount(s1.codePointAt(k));
++            }
++            return k == s1.length() && k == s2.length() ? INDEX_NOT_FOUND : k;
++        }
+         if (cs1 == null || cs2 == null) {
+             return 0;
+         }

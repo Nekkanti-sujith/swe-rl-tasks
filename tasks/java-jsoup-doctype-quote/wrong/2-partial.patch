@@ -1,0 +1,18 @@
+diff --git a/src/main/java/org/jsoup/nodes/DocumentType.java b/src/main/java/org/jsoup/nodes/DocumentType.java
+index 1914804..42b1421 100644
+--- a/src/main/java/org/jsoup/nodes/DocumentType.java
++++ b/src/main/java/org/jsoup/nodes/DocumentType.java
+@@ -100,8 +100,11 @@ public class DocumentType extends LeafNode {
+             accum.append(" ").append(attr(PubSysKey));
+         if (has(PublicId))
+             accum.append(" \"").append(attr(PublicId)).append('"');
+-        if (has(SystemId))
+-            accum.append(" \"").append(attr(SystemId)).append('"');
++        if (has(SystemId)) {
++            String systemId = attr(SystemId);
++            char quote = !has(PublicId) && systemId.indexOf('"') >= 0 ? '\'' : '"';
++            accum.append(' ').append(quote).append(systemId).append(quote);
++        }
+         if (attributes().hasKey(InternalSubsetKey)) // only if via the xml parser; html parser will drop
+             accum.append(" [").append(attr(InternalSubsetKey)).append(']');
+         accum.append('>');

@@ -1,0 +1,15 @@
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index 4cc5ab7..1137ec2 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -3048,6 +3048,10 @@ public static int indexOfDifference(final CharSequence cs1, final CharSequence c
+                 break;
+             }
+         }
++        if (i > 0 && i < cs1.length() && i < cs2.length() && Character.isHighSurrogate(cs1.charAt(i - 1))
++                && (Character.isLowSurrogate(cs1.charAt(i)) || Character.isLowSurrogate(cs2.charAt(i)))) {
++            i--;
++        }
+         if (i < cs2.length() || i < cs1.length()) {
+             return i;
+         }

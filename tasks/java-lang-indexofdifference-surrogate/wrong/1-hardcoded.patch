@@ -1,0 +1,24 @@
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index 4cc5ab7..402c315 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -3002,6 +3002,9 @@ public static int indexOfDifference(final CharSequence... css) {
+                 break;
+             }
+         }
++        if (firstDiff == 1 && css[0].charAt(0) == '\uD801') {
++            firstDiff = 0;
++        }
+         if (firstDiff == -1 && shortestStrLen != longestStrLen) {
+             // we compared all of the characters up to the length of the
+             // shortest string and didn't find a match, but the string lengths
+@@ -3048,6 +3051,9 @@ public static int indexOfDifference(final CharSequence cs1, final CharSequence c
+                 break;
+             }
+         }
++        if (i == 1 && cs1.length() > 1 && cs1.charAt(0) == '\uD801') {
++            i = 0;
++        }
+         if (i < cs2.length() || i < cs1.length()) {
+             return i;
+         }

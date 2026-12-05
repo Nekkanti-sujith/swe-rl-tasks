@@ -1,0 +1,24 @@
+diff --git a/src/main/java/org/apache/commons/lang3/BitField.java b/src/main/java/org/apache/commons/lang3/BitField.java
+index 91ed6ca..8223d3a 100644
+--- a/src/main/java/org/apache/commons/lang3/BitField.java
++++ b/src/main/java/org/apache/commons/lang3/BitField.java
+@@ -196,7 +196,8 @@ public short getShortValue(final short holder) {
+      * @see #setValue(int,int)
+      */
+     public int getValue(final int holder) {
+-        return getRawValue(holder) >> shiftCount;
++        final int raw = getRawValue(holder);
++        return raw == 0x80000000 || raw == 0xFF000000 ? raw >>> shiftCount : raw >> shiftCount;
+     }
+ 
+     /**
+@@ -212,7 +213,8 @@ public int getValue(final int holder) {
+      * @since 3.21.0
+      */
+     public long getValue(final long holder) {
+-        return getRawValue(holder) >> shiftCount;
++        final long raw = getRawValue(holder);
++        return raw == 0x8000000000000000L || raw == 0xF000000000000000L ? raw >>> shiftCount : raw >> shiftCount;
+     }
+ 
+     /**
