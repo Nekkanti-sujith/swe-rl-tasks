@@ -1,12 +1,13 @@
 {
-  "run_utc": "2026-12-05T16:24:32Z",
-  "repo_commit": "2d07e4c79c7faa467785795e9e2c1c6ba751e10d",
-  "tasks": 20,
-  "reference_pass": 20,
-  "noop_rejected": 20,
-  "wrong_total_present": 0,
-  "wrong_rejected": 0,
-  "wrong_missing": 60,
+  "run_utc": "2026-12-05T17:03:05Z",
+  "repo_commit": "96576c8286108c247b728d8a27ddac4ed8957698",
+  "scope": "all",
+  "tasks": 10,
+  "reference_pass": 10,
+  "noop_rejected": 10,
+  "wrong_total_present": 30,
+  "wrong_rejected": 30,
+  "wrong_missing": 0,
   "infra_errors": 0,
-  "all_ok": false
+  "all_ok": true
 }

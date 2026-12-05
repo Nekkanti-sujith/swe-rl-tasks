@@ -28,8 +28,21 @@ if ! sha256sum --check --quiet --strict "$VERIFIER/protected.sha256" >/tmp/sha.o
   reject "existing test or test-config file modified/deleted: $(grep -E 'FAILED|No such' /tmp/sha.out | head -3 | tr '\n' ' ')"
 fi
 
-# --- 3. Drop in the hidden tests (upstream tests at the fix commit + our own hidden tests) -------
+# --- 3. Remove test files the patch ADDED (only verifier tests run; a new test module could
+#        monkeypatch the test runner at import time), then drop in the hidden tests ---------------
+git ls-files --others --exclude-standard \
+  | grep -E '(^|/)(tests?|src/test)/|(^|/)test_[^/]*\.py$|_test\.py$|Test[^/]*\.java$' \
+  | while IFS= read -r f; do echo "note: ignoring test file added by patch: $f"; rm -f -- "$f"; done
 cp -R "$VERIFIER/tests/." "$REPO/"
+# SCOPE=upstream (diagnostic only): drop our hidden tests, run just the upstream fix's tests.
+if [ "${SCOPE:-all}" = "upstream" ]; then
+  find "$REPO" \( -name 'test_hidden_*.py' -o -name 'Hidden*Test.java' \) -delete
+  if [ "$LANGUAGE" = "python" ]; then
+    TARGETS=$(printf '%s\n' $TARGETS | grep -v 'test_hidden_' | paste -sd' ' -)
+  else
+    TARGETS=$(printf '%s\n' "$TARGETS" | tr ',' '\n' | grep -v '^Hidden' | paste -sd, -)
+  fi
+fi
 
 # --- 4. Run them, deterministically, with a hard timeout -----------------------------------------
 if [ "$LANGUAGE" = "python" ]; then

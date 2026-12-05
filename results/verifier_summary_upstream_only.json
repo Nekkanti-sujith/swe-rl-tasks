@@ -1,0 +1,13 @@
+{
+  "run_utc": "2026-12-05T17:34:01Z",
+  "repo_commit": "96576c8286108c247b728d8a27ddac4ed8957698",
+  "scope": "upstream",
+  "tasks": 10,
+  "reference_pass": 10,
+  "noop_rejected": 10,
+  "wrong_total_present": 30,
+  "wrong_rejected": 20,
+  "wrong_missing": 0,
+  "infra_errors": 0,
+  "all_ok": false
+}

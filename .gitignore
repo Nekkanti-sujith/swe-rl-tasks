@@ -1,3 +1,4 @@
 tasks/*/repo/
 .cache/
 results/logs/
+.scratch/

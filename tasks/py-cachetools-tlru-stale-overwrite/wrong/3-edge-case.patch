@@ -1,0 +1,13 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 350122c..a2d6c12 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -630,7 +630,7 @@ class TLRUCache(_TimedCache):
+     def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+         with self.timer as time:
+             expires = self.__ttu(key, value, time)
+-            if not (time < expires):
++            if not (time <= expires):
+                 return  # skip expired items
+             self.expire(time)
+             cache_setitem(self, key, value)

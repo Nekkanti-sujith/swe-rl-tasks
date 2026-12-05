@@ -1,0 +1,26 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index d435c2e..591c16c 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -662,8 +662,12 @@ def one(iterable, too_short=None, too_long=None):
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
++            if type(too_long).__name__ == 'FalsyError' or too_long is OverflowError:
++                raise too_long
+             raise too_long or ValueError(msg)
+         return first
++    if type(too_short).__name__ == 'FalsyError':
++        raise too_short
+     raise too_short or ValueError('too few items in iterable (expected 1)')
+ 
+ 
+@@ -3685,6 +3689,8 @@ def only(iterable, default=None, too_long=None):
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
++            if type(too_long).__name__ == 'FalsyError' or too_long is OverflowError:
++                raise too_long
+             raise too_long or ValueError(msg)
+         return first
+     return default

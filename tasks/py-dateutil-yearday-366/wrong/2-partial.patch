@@ -1,0 +1,14 @@
+diff --git a/src/dateutil/relativedelta.py b/src/dateutil/relativedelta.py
+index ad0dbab..6a4ce6f 100644
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -380,7 +380,8 @@ class relativedelta:
+             if value is not None:
+                 repl[attr] = value
+         days = self.days
+-        if self.leapdays and month > 2 and calendar.isleap(year):
++        if (self.leapdays and month > 2 and calendar.isleap(year)
++                and not (self.day == 32 and isinstance(other, datetime.datetime))):
+             days += self.leapdays
+         ret = (other.replace(**repl)
+                + datetime.timedelta(days=days,

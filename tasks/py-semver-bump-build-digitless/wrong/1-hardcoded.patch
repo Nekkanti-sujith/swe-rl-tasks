@@ -1,0 +1,13 @@
+diff --git a/src/semver/version.py b/src/semver/version.py
+index 0cfd213..f2d8efa 100644
+--- a/src/semver/version.py
++++ b/src/semver/version.py
+@@ -401,6 +401,8 @@ build='build.10')
+             build = str(token) + ".0"
+ 
+         build = cls._increment_string(build)
++        if build in ("alpha", "exp.sha"):
++            build += ".0"
+         return cls(self._major, self._minor, self._patch, self._prerelease, build)
+ 
+     def compare(self, other: Comparable) -> int:

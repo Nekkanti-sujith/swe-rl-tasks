@@ -1,0 +1,13 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 350122c..9c24c35 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -631,6 +631,8 @@ class TLRUCache(_TimedCache):
+         with self.timer as time:
+             expires = self.__ttu(key, value, time)
+             if not (time < expires):
++                if Cache.__contains__(self, key):
++                    Cache.__delitem__(self, key)
+                 return  # skip expired items
+             self.expire(time)
+             cache_setitem(self, key, value)

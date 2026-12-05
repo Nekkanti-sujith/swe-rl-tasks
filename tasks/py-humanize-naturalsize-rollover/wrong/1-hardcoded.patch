@@ -1,0 +1,13 @@
+diff --git a/src/humanize/filesize.py b/src/humanize/filesize.py
+index c495fed..4381805 100644
+--- a/src/humanize/filesize.py
++++ b/src/humanize/filesize.py
+@@ -97,6 +97,8 @@ def naturalsize(
+         return f"{int(bytes_)}B" if gnu else _("%d Bytes") % int(bytes_)
+ 
+     exp = int(min(log(abs_bytes, base), len(suffix)))
++    if bytes_ in (999999, 999999999, 999999999999, 1024**2 - 1, 1024**3 - 1):
++        exp += 1
+     space = "" if gnu else " "
+     ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
+     return ret

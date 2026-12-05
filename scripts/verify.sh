@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # usage: scripts/verify.sh <task-id> <patch-file>
+#        SCOPE=upstream scripts/verify.sh ...   (diagnostic: run only the upstream fix's tests)
 #   exit 0 = accepted, 1 = rejected, 2 = infrastructure error (Docker/build problem, NOT a verdict)
 # Builds tasks/<id>/Dockerfile (cached), then runs the hidden tests in a fresh container with
 # no network. The verifier directory is mounted read-only at run time and never baked into the image.
@@ -19,7 +20,7 @@ if ! docker build -q -t "$IMAGE" "$TDIR" >/tmp/build-"$TASK".log 2>&1; then
 fi
 
 set +e
-docker run --rm --network none --cpus 2 --memory 4g \
+docker run --rm --network none --cpus 2 --memory 4g -e SCOPE="${SCOPE:-all}" \
   -v "$TDIR/verifier:/verifier:ro" \
   -v "$PATCH:/patch.diff:ro" \
   -v "$ROOT/scripts/harness.sh:/harness.sh:ro" \

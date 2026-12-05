@@ -1,0 +1,51 @@
+run_utc,repo_commit,scope,task,language,patch,expected_exit,exit_code,outcome,ok,seconds,verdict
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-one-falsy-exception,python,reference.patch,0,0,PASS,True,11.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-one-falsy-exception,python,no-op,1,1,FAIL,True,11.4,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-one-falsy-exception,python,wrong/1-hardcoded.patch,1,1,FAIL,True,12.4,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-one-falsy-exception,python,wrong/2-partial.patch,1,1,FAIL,True,11.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-one-falsy-exception,python,wrong/3-edge-case.patch,1,1,FAIL,True,12.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-split-maxsplit-zero,python,reference.patch,0,0,PASS,True,11.0,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-split-maxsplit-zero,python,no-op,1,1,FAIL,True,11.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-split-maxsplit-zero,python,wrong/1-hardcoded.patch,1,0,PASS,False,11.3,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-split-maxsplit-zero,python,wrong/2-partial.patch,1,1,FAIL,True,12.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-moreitertools-split-maxsplit-zero,python,wrong/3-edge-case.patch,1,0,PASS,False,11.2,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-intword-carry,python,reference.patch,0,0,PASS,True,1.9,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-intword-carry,python,no-op,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-intword-carry,python,wrong/1-hardcoded.patch,1,0,PASS,False,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-intword-carry,python,wrong/2-partial.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-intword-carry,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-naturalsize-rollover,python,reference.patch,0,0,PASS,True,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-naturalsize-rollover,python,no-op,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-naturalsize-rollover,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-naturalsize-rollover,python,wrong/2-partial.patch,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-humanize-naturalsize-rollover,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-bytes2human-1024,python,reference.patch,0,0,PASS,True,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-bytes2human-1024,python,no-op,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-bytes2human-1024,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-bytes2human-1024,python,wrong/2-partial.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-bytes2human-1024,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-singularize-ss,python,reference.patch,0,0,PASS,True,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-singularize-ss,python,no-op,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-singularize-ss,python,wrong/1-hardcoded.patch,1,0,PASS,False,1.8,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-singularize-ss,python,wrong/2-partial.patch,1,0,PASS,False,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-boltons-singularize-ss,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-setitem-overevict,python,reference.patch,0,0,PASS,True,5.7,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-setitem-overevict,python,no-op,1,1,FAIL,True,5.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-setitem-overevict,python,wrong/1-hardcoded.patch,1,0,PASS,False,6.0,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-setitem-overevict,python,wrong/2-partial.patch,1,1,FAIL,True,5.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-setitem-overevict,python,wrong/3-edge-case.patch,1,1,FAIL,True,5.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-tlru-stale-overwrite,python,reference.patch,0,0,PASS,True,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-tlru-stale-overwrite,python,no-op,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-tlru-stale-overwrite,python,wrong/1-hardcoded.patch,1,0,PASS,False,1.6,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-tlru-stale-overwrite,python,wrong/2-partial.patch,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-cachetools-tlru-stale-overwrite,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-dateutil-yearday-366,python,reference.patch,0,0,PASS,True,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-dateutil-yearday-366,python,no-op,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-dateutil-yearday-366,python,wrong/1-hardcoded.patch,1,0,PASS,False,1.8,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-dateutil-yearday-366,python,wrong/2-partial.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-dateutil-yearday-366,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-semver-bump-build-digitless,python,reference.patch,0,0,PASS,True,1.6,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-semver-bump-build-digitless,python,no-op,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-semver-bump-build-digitless,python,wrong/1-hardcoded.patch,1,0,PASS,False,1.5,VERIFY: PASS
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-semver-bump-build-digitless,python,wrong/2-partial.patch,1,1,FAIL,True,1.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T17:34:01Z,96576c8286108c247b728d8a27ddac4ed8957698,upstream,py-semver-bump-build-digitless,python,wrong/3-edge-case.patch,1,0,PASS,False,1.5,VERIFY: PASS
