@@ -1,0 +1,14 @@
+id: py-pyparsing-datetime-fraction
+language: python
+upstream_repo: https://github.com/pyparsing/pyparsing
+fix_commit: 73a8b553fb5fc50b3cb2e4b5b2b8652f8d997a29
+fix_commit_url: https://github.com/pyparsing/pyparsing/commit/73a8b553fb5fc50b3cb2e4b5b2b8652f8d997a29
+buggy_commit: 49dbf490b79a39ada993bd2b531d91262e5f2c76
+fix_subject: Fix as_datetime mis-scaling fractional seconds into microsecond field
+fix_date: '2026-06-21'
+source_files:
+- pyparsing/common.py
+upstream_test_files:
+- tests/test_unit.py
+source_lines_changed: 8
+difficulty: medium

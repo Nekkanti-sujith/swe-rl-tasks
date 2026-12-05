@@ -1,0 +1,14 @@
+id: java-lang-bitfield-sign
+language: java
+upstream_repo: https://github.com/apache/commons-lang
+fix_commit: 98dc24990bf93234cf63ed5c5dd43a4f07847baa
+fix_commit_url: https://github.com/apache/commons-lang/commit/98dc24990bf93234cf63ed5c5dd43a4f07847baa
+buggy_commit: 1a7ffb62400e6d7a666943de7f0c81d218ea7d0c
+fix_subject: Fix sign extension in BitField.getValue for top-bit fields (#1749)
+fix_date: '2026-07-17'
+source_files:
+- src/main/java/org/apache/commons/lang3/BitField.java
+upstream_test_files:
+- src/test/java/org/apache/commons/lang3/BitFieldTest.java
+source_lines_changed: 4
+difficulty: easy

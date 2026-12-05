@@ -1,0 +1,14 @@
+id: py-boltons-bytes2human-1024
+language: python
+upstream_repo: https://github.com/mahmoud/boltons
+fix_commit: 766b5547392fe8d54c1e000098499dc556bb5cb7
+fix_commit_url: https://github.com/mahmoud/boltons/commit/766b5547392fe8d54c1e000098499dc556bb5cb7
+buggy_commit: 8a2a93d8213e1fa4da30c8167ab1a18caad17a17
+fix_subject: 'fix(strutils): bytes2human rolls over at exact powers of 1024'
+fix_date: '2026-06-17'
+source_files:
+- boltons/strutils.py
+upstream_test_files:
+- tests/test_strutils.py
+source_lines_changed: 4
+difficulty: easy

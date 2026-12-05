@@ -1,0 +1,14 @@
+id: java-csv-trailing-empty-quoted
+language: java
+upstream_repo: https://github.com/apache/commons-csv
+fix_commit: 609a228e35adf9d73275a6b88e065de091c94be6
+fix_commit_url: https://github.com/apache/commons-csv/commit/609a228e35adf9d73275a6b88e065de091c94be6
+buggy_commit: 0633c989c9ff892d99bacd3289a3ff8d4cb0fbd6
+fix_subject: keep quoted empty trailing field with trailingDelimiter
+fix_date: '2026-06-22'
+source_files:
+- src/main/java/org/apache/commons/csv/CSVParser.java
+upstream_test_files:
+- src/test/java/org/apache/commons/csv/CSVParserTest.java
+source_lines_changed: 4
+difficulty: easy

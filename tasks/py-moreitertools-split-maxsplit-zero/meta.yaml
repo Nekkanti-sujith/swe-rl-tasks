@@ -1,0 +1,14 @@
+id: py-moreitertools-split-maxsplit-zero
+language: python
+upstream_repo: https://github.com/more-itertools/more-itertools
+fix_commit: ce676d24136e6efa932df8a4f3bf4801b89e1dd0
+fix_commit_url: https://github.com/more-itertools/more-itertools/commit/ce676d24136e6efa932df8a4f3bf4801b89e1dd0
+buggy_commit: d92f081a089714e0aa92434c797fdd1a06da1290
+fix_subject: Do not yield an empty list for an empty iterable when maxsplit is 0
+fix_date: '2026-09-04'
+source_files:
+- more_itertools/more.py
+upstream_test_files:
+- tests/test_more.py
+source_lines_changed: 12
+difficulty: medium

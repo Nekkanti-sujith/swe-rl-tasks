@@ -1,0 +1,15 @@
+id: py-semver-bump-build-digitless
+language: python
+upstream_repo: https://github.com/python-semver/python-semver
+fix_commit: ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54
+fix_commit_url: https://github.com/python-semver/python-semver/commit/ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54
+buggy_commit: 1e8757912f633684e1a65d9d7c7e2270c3c79928
+fix_subject: Fix bump_build() silently returning an unchanged version for digitless
+  build metadata (#480)
+fix_date: '2026-09-12'
+source_files:
+- src/semver/version.py
+upstream_test_files:
+- tests/test_bump_build_digitless.py
+source_lines_changed: 7
+difficulty: medium

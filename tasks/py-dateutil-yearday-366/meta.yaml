@@ -1,0 +1,14 @@
+id: py-dateutil-yearday-366
+language: python
+upstream_repo: https://github.com/dateutil/dateutil
+fix_commit: d23ff760f8448b51579016d96f39590018445724
+fix_commit_url: https://github.com/dateutil/dateutil/commit/d23ff760f8448b51579016d96f39590018445724
+buggy_commit: 5391455e7c7839e300b63649041806fb5219432e
+fix_subject: Fix yearday=366 resolving to Dec 30 in leap years
+fix_date: '2026-10-31'
+source_files:
+- src/dateutil/relativedelta.py
+upstream_test_files:
+- tests/test_relativedelta.py
+source_lines_changed: 6
+difficulty: medium

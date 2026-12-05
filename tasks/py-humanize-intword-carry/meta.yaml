@@ -1,0 +1,14 @@
+id: py-humanize-intword-carry
+language: python
+upstream_repo: https://github.com/python-humanize/humanize
+fix_commit: ca892b368a535a79cc5e2181d052245b94fd6652
+fix_commit_url: https://github.com/python-humanize/humanize/commit/ca892b368a535a79cc5e2181d052245b94fd6652
+buggy_commit: f971127ce7e7770d3ff5be05cfc484bdf9302e04
+fix_subject: Fix `intword()` rounding carry for very large numbers (#346)
+fix_date: '2026-09-16'
+source_files:
+- src/humanize/number.py
+upstream_test_files:
+- tests/test_number.py
+source_lines_changed: 8
+difficulty: medium

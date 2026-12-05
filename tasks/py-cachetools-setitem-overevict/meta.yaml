@@ -1,0 +1,15 @@
+id: py-cachetools-setitem-overevict
+language: python
+upstream_repo: https://github.com/tkem/cachetools
+fix_commit: 39b31bc9b63abe98497409945e9d382d8918c8fb
+fix_commit_url: https://github.com/tkem/cachetools/commit/39b31bc9b63abe98497409945e9d382d8918c8fb
+buggy_commit: 16e88894ef7d79b25a68f5a3b5411ed881342725
+fix_subject: 'Fix #405: Fix Cache.__setitem__ over-evicting when growing an existing
+  key'
+fix_date: '2026-08-01'
+source_files:
+- src/cachetools/__init__.py
+upstream_test_files:
+- tests/__init__.py
+source_lines_changed: 13
+difficulty: medium

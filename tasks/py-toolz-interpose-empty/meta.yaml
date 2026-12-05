@@ -1,0 +1,14 @@
+id: py-toolz-interpose-empty
+language: python
+upstream_repo: https://github.com/pytoolz/toolz
+fix_commit: d2eba0374a452c2b18fe188b04527e22bda3548c
+fix_commit_url: https://github.com/pytoolz/toolz/commit/d2eba0374a452c2b18fe188b04527e22bda3548c
+buggy_commit: 55ce42dc3b6f786ed9d4e38633cc5cfe3622a526
+fix_subject: Fix interpose([]) raising StopIteration (#635)
+fix_date: '2026-09-18'
+source_files:
+- toolz/itertoolz.py
+upstream_test_files:
+- toolz/tests/test_itertoolz.py
+source_lines_changed: 7
+difficulty: medium

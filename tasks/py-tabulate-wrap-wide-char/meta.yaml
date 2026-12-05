@@ -1,0 +1,15 @@
+id: py-tabulate-wrap-wide-char
+language: python
+upstream_repo: https://github.com/astanin/python-tabulate
+fix_commit: 032dc0d107fedd4ce7921c1a494a76a2910f49ff
+fix_commit_url: https://github.com/astanin/python-tabulate/commit/032dc0d107fedd4ce7921c1a494a76a2910f49ff
+buggy_commit: 1818a3b4ce66b69b08e8f76cfd25c32a67dcdd53
+fix_subject: 'fix #399 - avoid infinite loop in _CustomTextWrap on wide characters
+  with width=1'
+fix_date: '2026-03-05'
+source_files:
+- tabulate/__init__.py
+upstream_test_files:
+- test/test_textwrapper.py
+source_lines_changed: 4
+difficulty: easy

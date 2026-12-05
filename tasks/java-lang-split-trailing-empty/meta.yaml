@@ -1,0 +1,14 @@
+id: java-lang-split-trailing-empty
+language: java
+upstream_repo: https://github.com/apache/commons-lang
+fix_commit: fbae26f0819b795b38b4a251021c3086751f69f4
+fix_commit_url: https://github.com/apache/commons-lang/commit/fbae26f0819b795b38b4a251021c3086751f69f4
+buggy_commit: 9ceaf34297f2b6e05f5477d5c70eb38e65eb8be9
+fix_subject: Drop trailing empty token from splitByWholeSeparator (#1710)
+fix_date: '2026-06-17'
+source_files:
+- src/main/java/org/apache/commons/lang3/StringUtils.java
+upstream_test_files:
+- src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+source_lines_changed: 6
+difficulty: medium

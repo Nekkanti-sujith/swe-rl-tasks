@@ -1,0 +1,15 @@
+id: java-collections-bag-retainall
+language: java
+upstream_repo: https://github.com/apache/commons-collections
+fix_commit: eca074f6e218df3a1da6da24e302f6d50914870b
+fix_commit_url: https://github.com/apache/commons-collections/commit/eca074f6e218df3a1da6da24e302f6d50914870b
+buggy_commit: e776a1cc9ac10a968c34fac26417fe95435c3ed0
+fix_subject: Fix AbstractMapBag.retainAll removing all copies when the other bag has
+  more (#692)
+fix_date: '2026-06-27'
+source_files:
+- src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+upstream_test_files:
+- src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
+source_lines_changed: 2
+difficulty: easy

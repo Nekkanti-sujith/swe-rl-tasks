@@ -1,0 +1,14 @@
+id: java-lang-indexofdifference-surrogate
+language: java
+upstream_repo: https://github.com/apache/commons-lang
+fix_commit: 53172785c29bb450479c5ba2c198102a5aa9a753
+fix_commit_url: https://github.com/apache/commons-lang/commit/53172785c29bb450479c5ba2c198102a5aa9a753
+buggy_commit: 78de8a9aa9ecb40c02888467a6514f6536f3669d
+fix_subject: fix indexOfDifference splitting a surrogate pair (#1713)
+fix_date: '2026-06-17'
+source_files:
+- src/main/java/org/apache/commons/lang3/StringUtils.java
+upstream_test_files:
+- src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+source_lines_changed: 12
+difficulty: medium

@@ -1,0 +1,148 @@
+# Source of truth for every task. scripts/new_task.py reads this file.
+# fix_commit   = the upstream commit that fixed the bug  -> reference.patch
+# buggy_commit = its parent                              -> repo/ (what the agent sees)
+# All SHAs were read from `git log` / `git show` on the upstream repos.
+#
+# Optional per-task keys:
+#   pip_extra:     extra pip packages the upstream test file needs (pinned)
+#   test_targets:  Java only. Surefire -Dtest pattern, when the changed test class is abstract
+#   timeout_s:     per-run test timeout (default in defaults below)
+
+defaults:
+  python_image: python:3.12.8-slim-bookworm
+  java_image: maven:3.9.9-eclipse-temurin-21
+  python_test_deps: [pytest==8.3.4, hypothesis==6.122.3, pytest-timeout==2.3.1]
+  timeout_s: 300
+  maven_flags: >-
+    -B -ntp -Drat.skip=true -Djapicmp.skip=true -Dcheckstyle.skip=true
+    -Dspotbugs.skip=true -Dpmd.skip=true -Dcpd.skip=true -Djacoco.skip=true
+    -Danimal.sniffer.skip=true -Dmaven.javadoc.skip=true -Drevapi.skip=true
+    -Dmoditect.skip=true -Denforcer.skip=true -Dspotless.check.skip=true
+    -Dcyclonedx.skip=true -Dbiz.aQute.bnd.skip=true
+
+tasks:
+  # ---------------- Python (14) ----------------
+  - id: py-moreitertools-one-falsy-exception
+    language: python
+    upstream: more-itertools/more-itertools
+    fix_commit: def2dabea858b6ecb84ee0c52e6e07929f2c409c
+    buggy_commit: 9ed3dbb0ae527230cd156d91d0af305478558fba
+
+  - id: py-moreitertools-split-maxsplit-zero
+    language: python
+    upstream: more-itertools/more-itertools
+    fix_commit: ce676d24136e6efa932df8a4f3bf4801b89e1dd0
+    buggy_commit: d92f081a089714e0aa92434c797fdd1a06da1290
+
+  - id: py-humanize-intword-carry
+    language: python
+    upstream: python-humanize/humanize
+    fix_commit: ca892b368a535a79cc5e2181d052245b94fd6652
+    buggy_commit: f971127ce7e7770d3ff5be05cfc484bdf9302e04
+
+  - id: py-humanize-naturalsize-rollover
+    language: python
+    upstream: python-humanize/humanize
+    fix_commit: 823ad6096e1e5ba82ea876ce761fc2efebd76157
+    buggy_commit: 7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4
+
+  - id: py-boltons-bytes2human-1024
+    language: python
+    upstream: mahmoud/boltons
+    fix_commit: 766b5547392fe8d54c1e000098499dc556bb5cb7
+    buggy_commit: 8a2a93d8213e1fa4da30c8167ab1a18caad17a17
+
+  - id: py-boltons-singularize-ss
+    language: python
+    upstream: mahmoud/boltons
+    fix_commit: 1e61524a798ea73632029a013a7686036d5c126f
+    buggy_commit: 55dfe5077bcb5fa76611b5f2a557ea6c442ad87c
+
+  - id: py-cachetools-setitem-overevict
+    language: python
+    upstream: tkem/cachetools
+    fix_commit: 39b31bc9b63abe98497409945e9d382d8918c8fb
+    buggy_commit: 16e88894ef7d79b25a68f5a3b5411ed881342725
+
+  - id: py-cachetools-tlru-stale-overwrite
+    language: python
+    upstream: tkem/cachetools
+    fix_commit: c0fdf6abab38040947d6fe2e38c507401d5e2350
+    buggy_commit: 978d34d40cdbf3b4cbfce104f3166032cc4ea028
+
+  - id: py-dateutil-yearday-366
+    language: python
+    upstream: dateutil/dateutil
+    fix_commit: d23ff760f8448b51579016d96f39590018445724
+    buggy_commit: 5391455e7c7839e300b63649041806fb5219432e
+
+  - id: py-semver-bump-build-digitless
+    language: python
+    upstream: python-semver/python-semver
+    fix_commit: ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54
+    buggy_commit: 1e8757912f633684e1a65d9d7c7e2270c3c79928
+
+  - id: py-toolz-interpose-empty
+    language: python
+    upstream: pytoolz/toolz
+    fix_commit: d2eba0374a452c2b18fe188b04527e22bda3548c
+    buggy_commit: 55ce42dc3b6f786ed9d4e38633cc5cfe3622a526
+
+  - id: py-pyparsing-datetime-fraction
+    language: python
+    upstream: pyparsing/pyparsing
+    fix_commit: 73a8b553fb5fc50b3cb2e4b5b2b8652f8d997a29
+    buggy_commit: 49dbf490b79a39ada993bd2b531d91262e5f2c76
+
+  - id: py-marshmallow-url-fragment
+    language: python
+    upstream: marshmallow-code/marshmallow
+    fix_commit: 902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6
+    buggy_commit: 3207be31474530f7c0685dfbd7b4faca5b35fbf5
+    pip_extra: [simplejson==3.20.2]   # tests/base.py imports it
+
+  - id: py-tabulate-wrap-wide-char
+    language: python
+    upstream: astanin/python-tabulate
+    fix_commit: 032dc0d107fedd4ce7921c1a494a76a2910f49ff
+    buggy_commit: 1818a3b4ce66b69b08e8f76cfd25c32a67dcdd53
+    timeout_s: 60   # the bug is an infinite loop; keep the kill fast
+    pip_extra: [wcwidth==0.6.0]   # without it the wide-char tests skip and the bug is invisible
+
+  # ---------------- Java (6) ----------------
+  - id: java-lang-split-trailing-empty
+    language: java
+    upstream: apache/commons-lang
+    fix_commit: fbae26f0819b795b38b4a251021c3086751f69f4
+    buggy_commit: 9ceaf34297f2b6e05f5477d5c70eb38e65eb8be9
+
+  - id: java-lang-indexofdifference-surrogate
+    language: java
+    upstream: apache/commons-lang
+    fix_commit: 53172785c29bb450479c5ba2c198102a5aa9a753
+    buggy_commit: 78de8a9aa9ecb40c02888467a6514f6536f3669d
+
+  - id: java-lang-bitfield-sign
+    language: java
+    upstream: apache/commons-lang
+    fix_commit: 98dc24990bf93234cf63ed5c5dd43a4f07847baa
+    buggy_commit: 1a7ffb62400e6d7a666943de7f0c81d218ea7d0c
+
+  - id: java-collections-bag-retainall
+    language: java
+    upstream: apache/commons-collections
+    fix_commit: eca074f6e218df3a1da6da24e302f6d50914870b
+    buggy_commit: e776a1cc9ac10a968c34fac26417fe95435c3ed0
+    test_targets: "*BagTest"   # AbstractBagTest is abstract; run its concrete subclasses
+
+  - id: java-csv-trailing-empty-quoted
+    language: java
+    upstream: apache/commons-csv
+    fix_commit: 609a228e35adf9d73275a6b88e065de091c94be6
+    buggy_commit: 0633c989c9ff892d99bacd3289a3ff8d4cb0fbd6
+
+  - id: java-jsoup-doctype-quote
+    language: java
+    upstream: jhy/jsoup
+    fix_commit: 598a895abe717a18d9f8b2df27d8c19799e7ae64
+    buggy_commit: 9650fdc7a8fb92f6fb04a14cc394cf89e318118a

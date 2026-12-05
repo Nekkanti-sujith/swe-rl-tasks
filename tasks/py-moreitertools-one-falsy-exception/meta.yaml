@@ -1,0 +1,14 @@
+id: py-moreitertools-one-falsy-exception
+language: python
+upstream_repo: https://github.com/more-itertools/more-itertools
+fix_commit: def2dabea858b6ecb84ee0c52e6e07929f2c409c
+fix_commit_url: https://github.com/more-itertools/more-itertools/commit/def2dabea858b6ecb84ee0c52e6e07929f2c409c
+buggy_commit: 9ed3dbb0ae527230cd156d91d0af305478558fba
+fix_subject: Fix one()/only() dropping a falsy user-supplied exception
+fix_date: '2026-09-14'
+source_files:
+- more_itertools/more.py
+upstream_test_files:
+- tests/test_more.py
+source_lines_changed: 14
+difficulty: medium

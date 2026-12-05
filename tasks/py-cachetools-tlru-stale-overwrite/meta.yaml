@@ -1,0 +1,14 @@
+id: py-cachetools-tlru-stale-overwrite
+language: python
+upstream_repo: https://github.com/tkem/cachetools
+fix_commit: c0fdf6abab38040947d6fe2e38c507401d5e2350
+fix_commit_url: https://github.com/tkem/cachetools/commit/c0fdf6abab38040947d6fe2e38c507401d5e2350
+buggy_commit: 978d34d40cdbf3b4cbfce104f3166032cc4ea028
+fix_subject: Fix TLRUCache silently keeping stale value on expired overwrite
+fix_date: '2026-07-23'
+source_files:
+- src/cachetools/__init__.py
+upstream_test_files:
+- tests/test_tlru.py
+source_lines_changed: 18
+difficulty: hard

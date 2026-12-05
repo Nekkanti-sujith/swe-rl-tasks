@@ -1,0 +1,14 @@
+id: java-jsoup-doctype-quote
+language: java
+upstream_repo: https://github.com/jhy/jsoup
+fix_commit: 598a895abe717a18d9f8b2df27d8c19799e7ae64
+fix_commit_url: https://github.com/jhy/jsoup/commit/598a895abe717a18d9f8b2df27d8c19799e7ae64
+buggy_commit: 9650fdc7a8fb92f6fb04a14cc394cf89e318118a
+fix_subject: Fix XML doctype system ID quote serialization
+fix_date: '2026-08-15'
+source_files:
+- src/main/java/org/jsoup/nodes/DocumentType.java
+upstream_test_files:
+- src/test/java/org/jsoup/nodes/DocumentTypeTest.java
+source_lines_changed: 9
+difficulty: medium

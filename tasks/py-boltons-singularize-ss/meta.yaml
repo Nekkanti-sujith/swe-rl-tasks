@@ -1,0 +1,14 @@
+id: py-boltons-singularize-ss
+language: python
+upstream_repo: https://github.com/mahmoud/boltons
+fix_commit: 1e61524a798ea73632029a013a7686036d5c126f
+fix_commit_url: https://github.com/mahmoud/boltons/commit/1e61524a798ea73632029a013a7686036d5c126f
+buggy_commit: 55dfe5077bcb5fa76611b5f2a557ea6c442ad87c
+fix_subject: 'fix(strutils): stop singularize() mangling words ending in ''ss'''
+fix_date: '2026-07-17'
+source_files:
+- boltons/strutils.py
+upstream_test_files:
+- tests/test_strutils.py
+source_lines_changed: 7
+difficulty: medium

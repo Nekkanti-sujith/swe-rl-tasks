@@ -1,0 +1,14 @@
+id: py-humanize-naturalsize-rollover
+language: python
+upstream_repo: https://github.com/python-humanize/humanize
+fix_commit: 823ad6096e1e5ba82ea876ce761fc2efebd76157
+fix_commit_url: https://github.com/python-humanize/humanize/commit/823ad6096e1e5ba82ea876ce761fc2efebd76157
+buggy_commit: 7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4
+fix_subject: Fix `naturalsize()` rounding rollover at unit boundaries (#329)
+fix_date: '2026-06-30'
+source_files:
+- src/humanize/filesize.py
+upstream_test_files:
+- tests/test_filesize.py
+source_lines_changed: 6
+difficulty: medium

@@ -1,0 +1,14 @@
+id: py-marshmallow-url-fragment
+language: python
+upstream_repo: https://github.com/marshmallow-code/marshmallow
+fix_commit: 902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6
+fix_commit_url: https://github.com/marshmallow-code/marshmallow/commit/902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6
+buggy_commit: 3207be31474530f7c0685dfbd7b4faca5b35fbf5
+fix_subject: Fix URL validator rejecting a fragment after an empty path (#3016)
+fix_date: '2026-08-08'
+source_files:
+- src/marshmallow/validate.py
+upstream_test_files:
+- tests/test_validate.py
+source_lines_changed: 2
+difficulty: easy

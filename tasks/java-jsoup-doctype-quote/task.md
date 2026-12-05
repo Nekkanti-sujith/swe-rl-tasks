@@ -1,0 +1,3 @@
+# java-jsoup-doctype-quote
+
+TBD: write from the upstream issue, never from the fix diff.
