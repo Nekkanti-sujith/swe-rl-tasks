@@ -1,0 +1,43 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check-all:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install host requirements
+        run: pip install -r requirements.txt
+
+      - name: Cache upstream clones
+        uses: actions/cache@v4
+        with:
+          path: .cache/upstream
+          key: upstream-${{ hashFiles('tasks.yaml') }}
+          restore-keys: upstream-
+
+      - name: Materialize task repos
+        run: python scripts/new_task.py
+
+      - name: Check all verifiers
+        run: python scripts/check_all.py
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verifier-results
+          path: |
+            results/verifier_results.csv
+            results/verifier_summary.json
+            results/logs/
