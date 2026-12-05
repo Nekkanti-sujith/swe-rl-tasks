@@ -1,0 +1,21 @@
+diff --git a/pyparsing/common.py b/pyparsing/common.py
+index 56924bf..5ca94ff 100644
+--- a/pyparsing/common.py
++++ b/pyparsing/common.py
+@@ -423,11 +423,12 @@ class pyparsing_common:
+         day = int(t.day or 1)
+         hour = int(t.hour or 0)
+         minute = int(t.minute or 0)
+-        second = float(t.second or 0)
++        second_str = t.second or "0"
++        whole, _, frac = second_str.partition(".")
++        second = int(whole or 0)
++        microsecond = int(frac[:6].ljust(6, "0")) if frac else 0
+         try:
+-            return datetime(
+-                year, month, day, hour, minute, int(second), int((second % 1) * 1000)
+-            )
++            return datetime(year, month, day, hour, minute, second, microsecond)
+         except ValueError as ve:
+             raise ParseException(t, l, f"Invalid date/time: {ve}").with_traceback(
+                 ve.__traceback__

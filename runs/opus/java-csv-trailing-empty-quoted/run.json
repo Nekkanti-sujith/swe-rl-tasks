@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "java-csv-trailing-empty-quoted",
+  "exit_code": 0,
+  "seconds": 149.0,
+  "patch_lines": 36,
+  "finished_utc": "2026-12-05T19:20:55.538046+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 13,
+  "total_cost_usd": 0.23154899999999995,
+  "is_error": false,
+  "duration_ms": 148336
+}

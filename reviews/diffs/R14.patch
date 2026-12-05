@@ -1,0 +1,53 @@
+### TASK
+# `validate.URL` rejects a fragment directly after the host
+
+A URL with an empty path followed by a fragment is valid, but is rejected:
+
+```python
+from marshmallow import validate
+validate.URL()("http://example.org#fragment")   # raises ValidationError, expected to pass
+```
+
+### AGENT'S FINAL MESSAGE
+`validate.URL` now accepts a fragment directly after the host, so `validate.URL()("http://example.org#fragment")` returns the value instead of raising.
+
+The cause was the relative-part pattern in `src/marshmallow/validate.py`, which only allowed a path or query after the host. I added `#` to the character class that starts that part, so it's now `(?:/?|[/?#]\S+)\Z`.
+
+I also added `"http://example.org#fragment"` to the valid-URL lists in `tests/test_validate.py` for both the absolute and relative tests. The full suite passes (1186 tests), and `git status` shows only those two files modified. I didn't commit.
+
+`#` on its own (`http://example.org#`) is still rejected, because the fragment branch requires at least one character after it. I left that alone since the issue only covers a non-empty fragment.
+
+### DIFF
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index 3463a47..35c0e8b 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -157,7 +157,7 @@ class URL(Validator):
+                     r"(?::\d+)?",
+                 )
+             )
+-            relative_part = r"(?:/?|[/?]\S+)\Z"
++            relative_part = r"(?:/?|[/?#]\S+)\Z"
+ 
+             if relative:
+                 if absolute:
+diff --git a/tests/test_validate.py b/tests/test_validate.py
+index e16ee02..52fac38 100644
+--- a/tests/test_validate.py
++++ b/tests/test_validate.py
+@@ -32,6 +32,7 @@ from marshmallow import ValidationError, validate
+         "http://:pass@example.com",
+         "http://@example.com",
+         "http://AZaz09-._~%2A!$&'()*+,;=:@example.com",
++        "http://example.org#fragment",
+     ],
+ )
+ def test_url_absolute_valid(valid_url):
+@@ -88,6 +89,7 @@ def test_url_absolute_invalid(invalid_url):
+         "/foo/bar",
+         "/foo?bar",
+         "/foo?bar#baz",
++        "http://example.org#fragment",
+     ],
+ )
+ def test_url_relative_valid(valid_url):

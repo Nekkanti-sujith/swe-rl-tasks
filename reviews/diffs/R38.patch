@@ -1,0 +1,79 @@
+### TASK
+# `Bag.retainAll` removes all copies when the other bag has more copies
+
+```java
+Bag<String> bag = new HashBag<>();
+bag.add("A", 2);
+Bag<String> other = new HashBag<>();
+other.add("A", 5);
+bag.retainAll(other);
+bag.getCount("A");   // 0  expected 2
+```
+
+`retainAll` should respect cardinality: keep min(our count, their count).
+
+### AGENT'S FINAL MESSAGE
+I fixed `Bag.retainAll` so it keeps `min(our count, their count)` copies of each element, but I couldn't run any tests: this machine has neither Maven nor a JDK.
+
+**The bug** (`src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java:492`): the old code only trimmed an element's count when `1 <= otherCount <= myCount`. In every other case it fell through to an `else` that removed all copies. That's correct when the other bag has zero copies, but wrong when it has more than we do. So with 2 copies of "A" in our bag and 5 in the other, all of our copies were deleted.
+
+**The fix:** remove `myCount - otherCount` copies only when `otherCount < myCount`, and drop the `else` branch. This handles all three cases:
+- **Not in the other bag** (`otherCount == 0`): all copies are removed, as before.
+- **Fewer copies in the other bag:** trimmed down to their count, as before.
+- **Same or more copies in the other bag:** nothing is removed. This is the fix.
+
+Both `HashBag` and `TreeBag` use this method, so the fix covers both.
+
+**Test:** I added `testBagRetainAllWithLargerCountInOther` to `AbstractBagTest`, which runs against every bag implementation. It reproduces the example from the issue, checks that elements missing from the other bag are still removed, and checks that `retainAll` returns `true` when it changes the bag and `false` on a repeat call. From reading the subclass test setups, the new test should also pass for the decorator bags (predicated, transformed, synchronized). To confirm, run:
+
+```
+mvn test -Dtest='*Bag*Test'
+```
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java b/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+index bafd162..08be08c 100644
+--- a/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
++++ b/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+@@ -495,10 +495,8 @@ public abstract class AbstractMapBag<E> implements Bag<E> {
+         for (final E current : uniqueSet()) {
+             final int myCount = getCount(current);
+             final int otherCount = other.getCount(current);
+-            if (1 <= otherCount && otherCount <= myCount) {
++            if (otherCount < myCount) {
+                 excess.add(current, myCount - otherCount);
+-            } else {
+-                excess.add(current, myCount);
+             }
+         }
+         if (!excess.isEmpty()) {
+diff --git a/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java b/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
+index eea9333..1356eaf 100644
+--- a/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
++++ b/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
+@@ -603,6 +603,25 @@ public abstract class AbstractBagTest<T> extends AbstractCollectionTest<T> {
+         assertEquals(2, bag.size(), "Should have 2 total items");
+     }
+ 
++    @Test
++    @SuppressWarnings("unchecked")
++    void testBagRetainAllWithLargerCountInOther() {
++        if (!isAddSupported()) {
++            return;
++        }
++
++        final Bag<T> bag = makeObject();
++        bag.add((T) "A", 2);
++        bag.add((T) "B");
++        final Bag<String> other = new HashBag<>();
++        other.add("A", 5);
++        assertTrue(bag.retainAll(other));
++        assertEquals(2, bag.getCount("A"), "Should keep all copies of A");
++        assertEquals(0, bag.getCount("B"), "Should remove B");
++        assertEquals(2, bag.size(), "Should have 2 total items");
++        assertFalse(bag.retainAll(other), "Should not change when nothing to remove");
++    }
++
+     @Test
+     @SuppressWarnings("unchecked")
+     void testBagSize() {

@@ -1,0 +1,56 @@
+### TASK
+# `Cache.__setitem__` evicts other items when growing an existing key, even though it fits
+
+When an existing key is assigned a larger value, the cache reserves the *full* new size instead of only
+the difference, so it evicts entries unnecessarily:
+
+```python
+cache = cachetools.Cache(maxsize=10, getsizeof=lambda x: x)
+cache[3] = 3
+cache[4] = 4
+cache[4] = 7      # total is now 3 + 7 = 10 <= maxsize
+3 in cache        # False -- expected True, nothing needed to be evicted
+```
+
+### AGENT'S FINAL MESSAGE
+Growing an existing key now only evicts when the size *difference* doesn't fit, so your repro keeps `3` in the cache.
+
+**The fix** is in `Cache.__setitem__` in `src/cachetools/__init__.py`. The eviction loop used to check `currsize + size`, the full new size, even when the key already existed. It now computes the delta (`size - old size` for existing keys, `size` for new ones) and evicts while `currsize + diffsize > maxsize`.
+
+The delta is recomputed on each pass. If `popitem()` evicts the key being replaced, the old size no longer counts, so a delta computed up front would be wrong. I checked this with an `LRUCache(maxsize=10)`: `c[1]=5; c[2]=5; c[1]=8` ends with `{1: 8}` and `currsize == 8`, which is correct.
+
+**Verification:**
+- The issue's repro now gives `3 in cache == True`, with `currsize == 10`.
+- The full test suite passes: 291 tests.
+
+I didn't add a regression test for this case. I can add one to the test suite if you want it.
+
+### DIFF
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 2031731..a846f84 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -79,13 +79,16 @@ class Cache(collections.abc.MutableMapping):
+             raise ValueError("value size must be non-negative")
+         if size > maxsize:
+             raise ValueError("value too large")
+-        if key not in self.__data or self.__size[key] < size:
+-            while self.__currsize + size > maxsize:
+-                self.popitem()
+-        if key in self.__data:
+-            diffsize = size - self.__size[key]
+-        else:
+-            diffsize = size
++        while True:
++            # only the size difference needs to fit, and it must be
++            # recomputed in case popitem() evicted the key being replaced
++            if key in self.__data:
++                diffsize = size - self.__size[key]
++            else:
++                diffsize = size
++            if self.__currsize + diffsize <= maxsize:
++                break
++            self.popitem()
+         self.__data[key] = value
+         self.__size[key] = size
+         self.__currsize += diffsize

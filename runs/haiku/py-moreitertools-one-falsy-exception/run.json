@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-moreitertools-one-falsy-exception",
+  "exit_code": 0,
+  "seconds": 33.9,
+  "patch_lines": 88,
+  "finished_utc": "2026-12-05T19:27:08.816517+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 13,
+  "total_cost_usd": 0.00997092,
+  "is_error": false,
+  "duration_ms": 33468
+}

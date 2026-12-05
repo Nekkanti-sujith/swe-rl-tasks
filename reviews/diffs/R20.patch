@@ -1,0 +1,128 @@
+### TASK
+# `StringUtils.indexOfDifference` can split a surrogate pair
+
+U+10400 and U+10401 share the same high surrogate. The reported difference index points into the middle
+of the pair:
+
+```java
+String a = new String(Character.toChars(0x10400));
+String b = new String(Character.toChars(0x10401));
+StringUtils.indexOfDifference(a, b);   // 1  expected 0
+StringUtils.difference(a, b);          // a lone low surrogate, expected b
+StringUtils.getCommonPrefix(a, b);     // a lone high surrogate, expected ""
+```
+
+### AGENT'S FINAL MESSAGE
+I fixed `indexOfDifference` so it no longer returns an index in the middle of a surrogate pair, but none of it has been compiled or run. This machine has no JDK or Maven (`/usr/bin/java` is just the macOS stub), so please run `mvn test -Dtest=StringUtilsTest` before merging.
+
+**The fix** is in `src/main/java/org/apache/commons/lang3/StringUtils.java`, in both `indexOfDifference` overloads (two strings, and the varargs version). The index moves back by one when both of these are true:
+- the character just before it is a high surrogate (it's the same in every string), and
+- at least one string has a low surrogate at that index, so the index really is inside a pair.
+
+`difference` and `getCommonPrefix` both use `indexOfDifference`, so they're fixed too. Your example now gives `0`, `b` and `""`.
+
+**What changes for callers:**
+- When one string ends in a high surrogate and another continues with the rest of that character (`"\uD801"` vs `"\uD801\uDC00"`), the result is now `0` rather than `1`.
+- A common high surrogate that is followed by an ordinary character (`"\uD801x"` vs `"\uD801y"`) still returns `1`, because there's no pair to split.
+- Strings without surrogates give the same results as before.
+
+I added a sentence about this to both javadocs.
+
+**Tests:** I added `testDifference_SurrogatePairs` to `StringUtilsTest`. It covers your example, the same case with a common prefix, the varargs path with three strings, a lone high surrogate against a full pair, and the cases that should stay the same.
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index 4cc5ab7..1feecbe 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -2953,6 +2953,11 @@ public static int indexOfAnyBut(final CharSequence seq, final CharSequence searc
+      * StringUtils.indexOfDifference(new String[] {"i am a machine", "i am a robot"}) = 7
+      * </pre>
+      *
++     * <p>
++     * The returned index never splits a surrogate pair: if the CharSequences differ within a supplementary character, the index of its high surrogate is
++     * returned.
++     * </p>
++     *
+      * @param css array of CharSequences, entries may be null.
+      * @return the index where the strings begin to differ; -1 if they are all equal.
+      * @since 2.4
+@@ -3006,7 +3011,15 @@ public static int indexOfDifference(final CharSequence... css) {
+             // we compared all of the characters up to the length of the
+             // shortest string and didn't find a match, but the string lengths
+             // vary, so return the length of the shortest string.
+-            return shortestStrLen;
++            firstDiff = shortestStrLen;
++        }
++        if (firstDiff > 0 && Character.isHighSurrogate(css[0].charAt(firstDiff - 1))) {
++            // don't split a surrogate pair
++            for (final CharSequence cs : css) {
++                if (firstDiff < cs.length() && Character.isLowSurrogate(cs.charAt(firstDiff))) {
++                    return firstDiff - 1;
++                }
++            }
+         }
+         return firstDiff;
+     }
+@@ -3029,6 +3042,11 @@ public static int indexOfDifference(final CharSequence... css) {
+      * StringUtils.indexOfDifference("abcde", "xyz")   = 0
+      * </pre>
+      *
++     * <p>
++     * The returned index never splits a surrogate pair: if the CharSequences differ within a supplementary character, the index of its high surrogate is
++     * returned.
++     * </p>
++     *
+      * @param cs1 the first CharSequence, may be null.
+      * @param cs2 the second CharSequence, may be null.
+      * @return the index where cs1 and cs2 begin to differ; -1 if they are equal.
+@@ -3049,6 +3067,11 @@ public static int indexOfDifference(final CharSequence cs1, final CharSequence c
+             }
+         }
+         if (i < cs2.length() || i < cs1.length()) {
++            // don't split a surrogate pair
++            if (i > 0 && Character.isHighSurrogate(cs1.charAt(i - 1))
++                    && (i < cs1.length() && Character.isLowSurrogate(cs1.charAt(i)) || i < cs2.length() && Character.isLowSurrogate(cs2.charAt(i)))) {
++                return i - 1;
++            }
+             return i;
+         }
+         return INDEX_NOT_FOUND;
+diff --git a/src/test/java/org/apache/commons/lang3/StringUtilsTest.java b/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+index 9a32ce0..3556fa6 100644
+--- a/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
++++ b/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+@@ -545,6 +545,33 @@ void testDifference_StringString() {
+         assertEquals("you are a robot", StringUtils.difference("i am a robot", "you are a robot"));
+     }
+ 
++    @Test
++    void testDifference_SurrogatePairs() {
++        // U+10400 and U+10401 share the same high surrogate
++        final String a = new String(Character.toChars(0x10400));
++        final String b = new String(Character.toChars(0x10401));
++        assertEquals(0, StringUtils.indexOfDifference(a, b));
++        assertEquals(0, StringUtils.indexOfDifference((CharSequence[]) new String[] {a, b}));
++        assertEquals(0, StringUtils.indexOfDifference(a, b, a));
++        assertEquals(b, StringUtils.difference(a, b));
++        assertEquals("", StringUtils.getCommonPrefix(a, b));
++        assertEquals(1, StringUtils.indexOfDifference("x" + a, "x" + b));
++        assertEquals(b, StringUtils.difference("x" + a, "x" + b));
++        assertEquals("x", StringUtils.getCommonPrefix("x" + a, "x" + b));
++        // one string ends with a lone high surrogate that starts a pair in the other
++        final String high = a.substring(0, 1);
++        assertEquals(0, StringUtils.indexOfDifference(high, a));
++        assertEquals(0, StringUtils.indexOfDifference(a, high));
++        assertEquals(0, StringUtils.indexOfDifference(high, a, high));
++        assertEquals("", StringUtils.getCommonPrefix(high, a));
++        // a common high surrogate not followed by a low surrogate is not split
++        assertEquals(1, StringUtils.indexOfDifference(high + "x", high + "y"));
++        assertEquals(1, StringUtils.indexOfDifference(high, high + "y"));
++        // identical surrogate pairs
++        assertEquals(-1, StringUtils.indexOfDifference(a, a));
++        assertEquals(2, StringUtils.indexOfDifference(a + "x", a + "y"));
++    }
++
+     @Test
+     void testDifferenceAt_StringArray() {
+         assertEquals(-1, StringUtils.indexOfDifference((String[]) null));

@@ -1,0 +1,67 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index f5873d5..b9e7dc9 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -26,6 +26,7 @@
+ * When using the optional `re2j` regular expression engine, heap exhaustion caused by complex selector patterns during matching is now normalized to a `ValidationException` with a `Pattern complexity error` message.
+ * Fixed parsing of malformed SVG and MathML content so that breakout HTML tags are placed according to the HTML specification. [#2562](https://github.com/jhy/jsoup/issues/2562)
+ * Fixed deeply nested malformed HTML parsing that could lose the document body because stack lookups did not align to the configured maximum parser depth. [#2569](https://github.com/jhy/jsoup/pull/2569)
++* Fixed `DocumentType` serialization of public and system identifiers that contain a double quote. These are now single-quoted (e.g. `<!DOCTYPE root SYSTEM 'a"b.dtd'>`), so the output is well-formed and round-trips to the same identifier.
+ 
+ 
+ ## 1.23.1 (2026-Jul-30)
+diff --git a/src/main/java/org/jsoup/nodes/DocumentType.java b/src/main/java/org/jsoup/nodes/DocumentType.java
+index 1914804..2a9c0d8 100644
+--- a/src/main/java/org/jsoup/nodes/DocumentType.java
++++ b/src/main/java/org/jsoup/nodes/DocumentType.java
+@@ -99,14 +99,21 @@ public class DocumentType extends LeafNode {
+         if (has(PubSysKey))
+             accum.append(" ").append(attr(PubSysKey));
+         if (has(PublicId))
+-            accum.append(" \"").append(attr(PublicId)).append('"');
++            appendQuoted(accum, attr(PublicId));
+         if (has(SystemId))
+-            accum.append(" \"").append(attr(SystemId)).append('"');
++            appendQuoted(accum, attr(SystemId));
+         if (attributes().hasKey(InternalSubsetKey)) // only if via the xml parser; html parser will drop
+             accum.append(" [").append(attr(InternalSubsetKey)).append(']');
+         accum.append('>');
+     }
+ 
++    /** Appends the identifier as a quoted literal; uses single quotes if the value contains a double quote (and so can't
++     be double-quoted). */
++    private static void appendQuoted(QuietAppendable accum, String value) {
++        char quote = value.indexOf('"') >= 0 ? '\'' : '"';
++        accum.append(" ").append(quote).append(value).append(quote);
++    }
++
+ 
+     private boolean has(final String attribute) {
+         return !StringUtil.isBlank(attr(attribute));
+diff --git a/src/test/java/org/jsoup/nodes/DocumentTypeTest.java b/src/test/java/org/jsoup/nodes/DocumentTypeTest.java
+index b4a5b8d..54097df 100644
+--- a/src/test/java/org/jsoup/nodes/DocumentTypeTest.java
++++ b/src/test/java/org/jsoup/nodes/DocumentTypeTest.java
+@@ -72,6 +72,22 @@ public class DocumentTypeTest {
+         assertEquals(emptySubset, xmlOutput(emptySubset));
+     }
+ 
++    @Test void identifierContainingDoubleQuoteIsSingleQuoted() {
++        String xml = "<!DOCTYPE root SYSTEM 'a\"b.dtd'>";
++        String out = xmlOutput(xml);
++        assertEquals(xml, out);
++        DocumentType reparsed = (DocumentType) Jsoup.parse(out, "", Parser.xmlParser()).childNode(0);
++        assertEquals("a\"b.dtd", reparsed.systemId());
++
++        String pub = "<!DOCTYPE root PUBLIC 'pub\"id' 'sys\"id'>";
++        assertEquals(pub, xmlOutput(pub));
++        assertEquals(pub, htmlOutput(pub));
++
++        // single quotes in the value keep the default double quoting
++        String single = "<!DOCTYPE root SYSTEM \"a'b.dtd\">";
++        assertEquals(single, xmlOutput(single));
++    }
++
+     private String htmlOutput(String in) {
+         DocumentType type = (DocumentType) Jsoup.parse(in).childNode(0);
+         return type.outerHtml();

@@ -1,0 +1,34 @@
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 37c4569..c8d1671 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -219,7 +219,8 @@ def singularize(word):
+     irr_singular = _IRR_P2S.get(word)
+     if irr_singular:
+         singular = irr_singular
+-    elif not word.endswith('s'):
++    elif not word.endswith('s') or word.endswith('ss'):
++        # words like 'glass' or 'boss' are already singular
+         return orig_word
+     elif len(word) == 2:
+         singular = word[:-1]  # or just return word?
+diff --git a/tests/test_strutils.py b/tests/test_strutils.py
+index b46081e..ebb5191 100644
+--- a/tests/test_strutils.py
++++ b/tests/test_strutils.py
+@@ -274,3 +274,15 @@ def test_bytes2human():
+     assert b2h(-(1024 ** 2)) == '-1M'
+     # ndigits controls the fractional part.
+     assert b2h(1024, 2) == '1.00K'
++
++
++def test_singularize_double_s():
++    # Words ending in "ss" are already singular and must not be truncated.
++    assert strutils.singularize('glass') == 'glass'
++    assert strutils.singularize('Glass') == 'Glass'
++    assert strutils.singularize('GLASS') == 'GLASS'
++    assert strutils.singularize('boss') == 'boss'
++    assert strutils.singularize('kiss') == 'kiss'
++    # Plurals still singularize correctly.
++    assert strutils.singularize('Glasses') == 'Glass'
++    assert strutils.singularize('masses') == 'mass'

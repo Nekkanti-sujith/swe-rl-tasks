@@ -1,0 +1,29 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index ebccfb9..0e34ff9 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -282,7 +282,7 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+     chopped = value / power
+     rounded_value = float(format % chopped)
+ 
+-    if not largest_ordinal and rounded_value * power == powers[ordinal + 1]:
++    if not largest_ordinal and rounded_value >= powers[ordinal + 1] / power:
+         # After rounding, we end up just at the next power
+         ordinal += 1
+         rounded_value = 1.0
+diff --git a/tests/test_number.py b/tests/test_number.py
+index 755e29e..f0e49d4 100644
+--- a/tests/test_number.py
++++ b/tests/test_number.py
+@@ -123,6 +123,11 @@ def test_intword_powers() -> None:
+         (["3500000000000000000000"], "3.5 sextillion"),
+         (["8100000000000000000000000000000000"], "8.1 decillion"),
+         (["-8100000000000000000000000000000000"], "-8.1 decillion"),
++        ([10**24 - 1], "1.0 septillion"),
++        ([10**21 - 1], "1.0 sextillion"),
++        ([10**27 - 1], "1.0 octillion"),
++        ([10**30 - 1], "1.0 nonillion"),
++        ([10**33 - 1], "1.0 decillion"),
+         ([1_000_000_000_000_000_000_000_000_000_000_000_000], "1000.0 decillion"),
+         ([1_100_000_000_000_000_000_000_000_000_000_000_000], "1100.0 decillion"),
+         ([2_100_000_000_000_000_000_000_000_000_000_000_000], "2100.0 decillion"),

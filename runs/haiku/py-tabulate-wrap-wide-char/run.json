@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-tabulate-wrap-wide-char",
+  "exit_code": 0,
+  "seconds": 34.1,
+  "patch_lines": 40,
+  "finished_utc": "2026-12-05T19:35:25.576054+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 12,
+  "total_cost_usd": 0.011103660000000001,
+  "is_error": false,
+  "duration_ms": 33661
+}

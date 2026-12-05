@@ -1,0 +1,91 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index d435c2e..ab9d798 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -658,13 +658,17 @@ def one(iterable, too_short=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
++            if too_long is not None:
++                raise too_long
+             msg = (
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
+-            raise too_long or ValueError(msg)
++            raise ValueError(msg)
+         return first
+-    raise too_short or ValueError('too few items in iterable (expected 1)')
++    if too_short is not None:
++        raise too_short
++    raise ValueError('too few items in iterable (expected 1)')
+ 
+ 
+ def raise_(exception, *args):
+@@ -3681,11 +3685,13 @@ def only(iterable, default=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
++            if too_long is not None:
++                raise too_long
+             msg = (
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
+-            raise too_long or ValueError(msg)
++            raise ValueError(msg)
+         return first
+     return default
+ 
+diff --git a/tests/test_more.py b/tests/test_more.py
+index cc412ff..c1b037c 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -791,6 +791,24 @@ class OneTests(TestCase):
+             lambda: mi.one(it),
+         )
+ 
++    def test_falsy_custom_exceptions(self):
++        class FalsyError(Exception):
++            def __bool__(self):
++                return False
++
++        with self.assertRaises(FalsyError):
++            mi.one([], too_short=FalsyError('too few'))
++        with self.assertRaises(FalsyError):
++            mi.one([1, 2], too_long=FalsyError('too many'))
++
++    def test_custom_too_long_skips_repr(self):
++        class NoRepr:
++            def __repr__(self):
++                raise AssertionError('repr should not be called')
++
++        with self.assertRaises(OverflowError):
++            mi.one([NoRepr(), NoRepr()], too_long=OverflowError)
++
+ 
+ class IntersperseTest(TestCase):
+     """Tests for intersperse()"""
+@@ -4377,6 +4395,22 @@ class OnlyTests(TestCase):
+             RuntimeError, lambda: mi.only([1, 2], too_long=RuntimeError)
+         )
+ 
++    def test_falsy_custom_exception(self):
++        class FalsyError(Exception):
++            def __bool__(self):
++                return False
++
++        with self.assertRaises(FalsyError):
++            mi.only([1, 2], too_long=FalsyError('too many'))
++
++    def test_custom_exception_skips_repr(self):
++        class NoRepr:
++            def __repr__(self):
++                raise AssertionError('repr should not be called')
++
++        with self.assertRaises(RuntimeError):
++            mi.only([NoRepr(), NoRepr()], too_long=RuntimeError)
++
+     def test_default_exception_message(self):
+         self.assertRaisesRegex(
+             ValueError,

@@ -1,0 +1,28 @@
+diff --git a/src/main/java/org/jsoup/nodes/DocumentType.java b/src/main/java/org/jsoup/nodes/DocumentType.java
+index 1914804..24f1e94 100644
+--- a/src/main/java/org/jsoup/nodes/DocumentType.java
++++ b/src/main/java/org/jsoup/nodes/DocumentType.java
+@@ -99,15 +99,21 @@ public class DocumentType extends LeafNode {
+         if (has(PubSysKey))
+             accum.append(" ").append(attr(PubSysKey));
+         if (has(PublicId))
+-            accum.append(" \"").append(attr(PublicId)).append('"');
++            appendQuoted(accum, attr(PublicId));
+         if (has(SystemId))
+-            accum.append(" \"").append(attr(SystemId)).append('"');
++            appendQuoted(accum, attr(SystemId));
+         if (attributes().hasKey(InternalSubsetKey)) // only if via the xml parser; html parser will drop
+             accum.append(" [").append(attr(InternalSubsetKey)).append(']');
+         accum.append('>');
+     }
+ 
+ 
++    private static void appendQuoted(QuietAppendable accum, String value) {
++        // use single quotes if the value contains a double quote, so it round-trips
++        char quote = value.indexOf('"') >= 0 ? '\'' : '"';
++        accum.append(' ').append(quote).append(value).append(quote);
++    }
++
+     private boolean has(final String attribute) {
+         return !StringUtil.isBlank(attr(attribute));
+     }

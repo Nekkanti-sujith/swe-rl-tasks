@@ -1,0 +1,36 @@
+diff --git a/src/dateutil/relativedelta.py b/src/dateutil/relativedelta.py
+index ad0dbab..207aab3 100644
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -208,7 +208,11 @@ class relativedelta:
+                 yday = nlyearday
+             elif yearday:
+                 yday = yearday
+-                if yearday > 59:
++                if yearday == 366:
++                    # December 31 is day 366 of a leap year; the leap
++                    # day offset would otherwise land on December 30.
++                    yday = 365
++                elif yearday > 59:
+                     self.leapdays = -1
+             if yday:
+                 ydayidx = [31, 59, 90, 120, 151, 181, 212,
+diff --git a/tests/test_relativedelta.py b/tests/test_relativedelta.py
+index 5ea22e1..7863300 100644
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -180,6 +180,14 @@ class RelativeDeltaTest(unittest.TestCase):
+         self.assertEqual(date(2010, 1, 1)+relativedelta(yearday=15),
+                          date(2010, 1, 15))
+ 
++    def testYearDayLastDayOfLeapYear(self):
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=366),
++                         date(2024, 12, 31))
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=365),
++                         date(2024, 12, 30))
++        self.assertEqual(date(2023, 1, 1)+relativedelta(yearday=365),
++                         date(2023, 12, 31))
++
+     def testNonLeapYearDay(self):
+         self.assertEqual(date(2003, 1, 1)+relativedelta(nlyearday=260),
+                          date(2003, 9, 17))

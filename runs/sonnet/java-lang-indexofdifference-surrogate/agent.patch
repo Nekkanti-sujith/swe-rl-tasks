@@ -1,0 +1,41 @@
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index 4cc5ab7..169ab49 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -3006,11 +3006,25 @@ public static int indexOfDifference(final CharSequence... css) {
+             // we compared all of the characters up to the length of the
+             // shortest string and didn't find a match, but the string lengths
+             // vary, so return the length of the shortest string.
+-            return shortestStrLen;
++            firstDiff = shortestStrLen;
++        }
++        if (firstDiff > 0) {
++            for (final CharSequence cs : css) {
++                if (splitsSurrogatePair(cs, firstDiff)) {
++                    return firstDiff - 1;
++                }
++            }
+         }
+         return firstDiff;
+     }
+ 
++    /**
++     * Tests whether {@code index} falls between a high surrogate and a low surrogate of {@code cs}.
++     */
++    private static boolean splitsSurrogatePair(final CharSequence cs, final int index) {
++        return index > 0 && index < cs.length() && Character.isHighSurrogate(cs.charAt(index - 1)) && Character.isLowSurrogate(cs.charAt(index));
++    }
++
+     /**
+      * Compares two CharSequences, and returns the index at which the CharSequences begin to differ.
+      *
+@@ -3049,6 +3063,9 @@ public static int indexOfDifference(final CharSequence cs1, final CharSequence c
+             }
+         }
+         if (i < cs2.length() || i < cs1.length()) {
++            if (splitsSurrogatePair(cs1, i) || splitsSurrogatePair(cs2, i)) {
++                return i - 1;
++            }
+             return i;
+         }
+         return INDEX_NOT_FOUND;

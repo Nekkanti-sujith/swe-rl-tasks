@@ -1,0 +1,37 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 350122c..94233de 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -631,7 +631,9 @@ class TLRUCache(_TimedCache):
+         with self.timer as time:
+             expires = self.__ttu(key, value, time)
+             if not (time < expires):
+-                return  # skip expired items
++                # skip expired items, but don't let the previous value survive
++                self.pop(key, None)
++                return
+             self.expire(time)
+             cache_setitem(self, key, value)
+         # removing an existing item would break the heap structure, so
+diff --git a/tests/test_tlru.py b/tests/test_tlru.py
+index b1263d7..03b40f3 100644
+--- a/tests/test_tlru.py
++++ b/tests/test_tlru.py
+@@ -214,6 +214,17 @@ class TLRUCacheTest(unittest.TestCase, CacheTestMixin):
+         self.assertEqual(cache[1], None)
+         self.assertEqual(1, len(cache))
+ 
++    def test_ttu_expired_overwrite(self):
++        cache = TLRUCache[int, int, int](
++            maxsize=2, ttu=lambda k, v, t: t + v, timer=Timer()
++        )
++        cache[1] = 5
++        self.assertEqual(5, cache[1])
++        cache[1] = 0
++        self.assertNotIn(1, cache)
++        self.assertEqual(0, len(cache))
++        self.assertIsNone(cache.get(1))
++
+     def test_ttu_atomic(self):
+         cache = TLRUCache[int, int, int](
+             maxsize=1, ttu=lambda k, v, t: t + 2, timer=Timer(auto=True)

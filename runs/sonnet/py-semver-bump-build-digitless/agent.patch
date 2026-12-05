@@ -1,0 +1,13 @@
+diff --git a/src/semver/version.py b/src/semver/version.py
+index 0cfd213..98b1370 100644
+--- a/src/semver/version.py
++++ b/src/semver/version.py
+@@ -393,6 +393,8 @@ build='build.10')
+         cls = type(self)
+         if self._build is not None:
+             build = self._build
++            if not cls._LAST_NUMBER.search(build):
++                build += ".0"
+         elif token == "":
+             build = "0"
+         elif token is None:

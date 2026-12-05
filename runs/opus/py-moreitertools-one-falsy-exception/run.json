@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-moreitertools-one-falsy-exception",
+  "exit_code": 0,
+  "seconds": 38.6,
+  "patch_lines": 91,
+  "finished_utc": "2026-12-05T19:06:27.780152+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 14,
+  "total_cost_usd": 0.2491736,
+  "is_error": false,
+  "duration_ms": 37481
+}

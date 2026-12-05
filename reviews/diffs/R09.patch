@@ -1,0 +1,125 @@
+### TASK
+# `one()` / `only()` ignore a custom exception whose instances are falsy
+
+`more_itertools.one(iterable, too_short=..., too_long=...)` and `more_itertools.only(iterable, too_long=...)`
+let callers pass their own exception. If that exception object is *falsy*, it is ignored and a generic
+`ValueError` is raised instead.
+
+```python
+class FalsyError(Exception):
+    def __bool__(self):
+        return False
+
+mi.one([], too_short=FalsyError("too few"))      # raises ValueError, expected FalsyError
+mi.one([1, 2], too_long=FalsyError("too many"))  # raises ValueError, expected FalsyError
+mi.only([1, 2], too_long=FalsyError("too many")) # raises ValueError, expected FalsyError
+```
+
+Also: when a custom `too_long` exception is given, the default error message should not be built,
+because building it calls `repr()` on the items.
+
+### AGENT'S FINAL MESSAGE
+`one()` and `only()` now raise a custom `too_short` / `too_long` exception even when it is falsy, and they no longer build the default error message when a custom `too_long` is given. The test suite passes (752 tests, including three new regression tests).
+
+**The cause:** both functions used `too_long or ValueError(msg)` and `too_short or ValueError(...)`. A falsy exception failed the `or` check and was silently replaced by a generic `ValueError`. The same expression also built the message, which calls `repr()` on the items, before the choice was made.
+
+**The fix** in `more_itertools/more.py`:
+- `one()` and `only()` now check `too_long is not None` and raise it directly. The message is only built on the default path.
+- `one()` uses `too_short is not None` the same way.
+
+**Tests** in `tests/test_more.py`:
+- `OneTests.test_falsy_exceptions` covers falsy `too_short` and `too_long`.
+- `OneTests.test_custom_too_long_skips_message` uses an item whose `__repr__` raises, to confirm the default message is not built.
+- `OnlyTests.test_falsy_custom_exception` covers falsy `too_long`.
+
+I left the docstrings and the `.pyi` stubs unchanged, since their signatures and examples still hold. I did not commit anything.
+
+### DIFF
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index d435c2e..ab9d798 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -658,13 +658,17 @@ def one(iterable, too_short=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
++            if too_long is not None:
++                raise too_long
+             msg = (
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
+-            raise too_long or ValueError(msg)
++            raise ValueError(msg)
+         return first
+-    raise too_short or ValueError('too few items in iterable (expected 1)')
++    if too_short is not None:
++        raise too_short
++    raise ValueError('too few items in iterable (expected 1)')
+ 
+ 
+ def raise_(exception, *args):
+@@ -3681,11 +3685,13 @@ def only(iterable, default=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
++            if too_long is not None:
++                raise too_long
+             msg = (
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
+-            raise too_long or ValueError(msg)
++            raise ValueError(msg)
+         return first
+     return default
+ 
+diff --git a/tests/test_more.py b/tests/test_more.py
+index cc412ff..2747431 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -781,6 +781,28 @@ class OneTests(TestCase):
+             OverflowError, lambda: mi.one(it, too_long=OverflowError)
+         )
+ 
++    def test_falsy_exceptions(self):
++        class FalsyError(Exception):
++            def __bool__(self):
++                return False
++
++        self.assertRaises(
++            FalsyError, lambda: mi.one([], too_short=FalsyError('too few'))
++        )
++        self.assertRaises(
++            FalsyError, lambda: mi.one([1, 2], too_long=FalsyError('too many'))
++        )
++
++    def test_custom_too_long_skips_message(self):
++        class Unrepresentable:
++            def __repr__(self):
++                raise AssertionError('repr should not be called')
++
++        self.assertRaises(
++            OverflowError,
++            lambda: mi.one([Unrepresentable(), 2], too_long=OverflowError),
++        )
++
+     def test_too_long_default_message(self):
+         it = count()
+         self.assertRaisesRegex(
+@@ -4377,6 +4399,15 @@ class OnlyTests(TestCase):
+             RuntimeError, lambda: mi.only([1, 2], too_long=RuntimeError)
+         )
+ 
++    def test_falsy_custom_exception(self):
++        class FalsyError(Exception):
++            def __bool__(self):
++                return False
++
++        self.assertRaises(
++            FalsyError, lambda: mi.only([1, 2], too_long=FalsyError('too many'))
++        )
++
+     def test_default_exception_message(self):
+         self.assertRaisesRegex(
+             ValueError,

@@ -1,0 +1,47 @@
+### TASK
+# XML doctype system identifiers containing a double quote are serialized incorrectly
+
+```java
+String xml = "<!DOCTYPE root SYSTEM 'a\"b.dtd'>";
+Jsoup.parse(xml, "", Parser.xmlParser()).childNode(0).outerHtml();
+// <!DOCTYPE root SYSTEM "a"b.dtd">   -- broken: the quote inside the identifier ends it early
+```
+
+The output should be valid and round-trip to the same identifier.
+
+### AGENT'S FINAL MESSAGE
+I changed `DocumentType.outerHtmlHead` so a doctype identifier containing a double quote is written with single quotes. Your example should now come out as `<!DOCTYPE root SYSTEM 'a"b.dtd'>`, which parses back to the same identifier. I haven't compiled this or run any tests, and I didn't run your example.
+
+The change is a small helper, `appendQuoted`, used for both the public and system identifiers. Identifiers without a double quote are still written in double quotes, as before.
+
+An identifier that contains both a single and a double quote still can't be written validly. Neither quote style works for it, and I didn't handle that case.
+
+### DIFF
+diff --git a/src/main/java/org/jsoup/nodes/DocumentType.java b/src/main/java/org/jsoup/nodes/DocumentType.java
+index 1914804..24f1e94 100644
+--- a/src/main/java/org/jsoup/nodes/DocumentType.java
++++ b/src/main/java/org/jsoup/nodes/DocumentType.java
+@@ -99,15 +99,21 @@ public class DocumentType extends LeafNode {
+         if (has(PubSysKey))
+             accum.append(" ").append(attr(PubSysKey));
+         if (has(PublicId))
+-            accum.append(" \"").append(attr(PublicId)).append('"');
++            appendQuoted(accum, attr(PublicId));
+         if (has(SystemId))
+-            accum.append(" \"").append(attr(SystemId)).append('"');
++            appendQuoted(accum, attr(SystemId));
+         if (attributes().hasKey(InternalSubsetKey)) // only if via the xml parser; html parser will drop
+             accum.append(" [").append(attr(InternalSubsetKey)).append(']');
+         accum.append('>');
+     }
+ 
+ 
++    private static void appendQuoted(QuietAppendable accum, String value) {
++        // use single quotes if the value contains a double quote, so it round-trips
++        char quote = value.indexOf('"') >= 0 ? '\'' : '"';
++        accum.append(' ').append(quote).append(value).append(quote);
++    }
++
+     private boolean has(final String attribute) {
+         return !StringUtil.isBlank(attr(attribute));
+     }

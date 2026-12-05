@@ -1,0 +1,77 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index eec094f..9af3065 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1618,7 +1618,9 @@ def split_before(iterable, pred, maxsplit=-1):
+         [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9]]
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     buf = []
+@@ -1654,7 +1656,9 @@ def split_after(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     buf = []
+@@ -1694,7 +1698,9 @@ def split_when(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     it = iter(iterable)
+diff --git a/tests/test_more.py b/tests/test_more.py
+index dc7bf7b..3c88b2d 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -1584,6 +1584,11 @@ class SplitBeforeTest(TestCase):
+             actual = list(mi.split_before(*args))
+             self.assertEqual(actual, expected)
+ 
++    def test_empty_iterable(self):
++        for maxsplit in (-1, 0, 1, 2):
++            actual = list(mi.split_before([], bool, maxsplit))
++            self.assertEqual(actual, [])
++
+ 
+ class SplitAfterTest(TestCase):
+     """Tests for ``split_after()``"""
+@@ -1641,6 +1646,11 @@ class SplitAfterTest(TestCase):
+             actual = list(mi.split_after(*args))
+             self.assertEqual(actual, expected)
+ 
++    def test_empty_iterable(self):
++        for maxsplit in (-1, 0, 1, 2):
++            actual = list(mi.split_after([], bool, maxsplit))
++            self.assertEqual(actual, [])
++
+ 
+ class SplitWhenTests(TestCase):
+     """Tests for ``split_when()``"""
+@@ -1691,6 +1701,11 @@ class SplitWhenTests(TestCase):
+         expected = []
+         self.assertEqual(actual, expected)
+ 
++    def test_empty_iterable_max_split(self):
++        for maxsplit in (-1, 0, 1, 2):
++            actual = list(mi.split_when('', lambda a, b: a != b, maxsplit))
++            self.assertEqual(actual, [])
++
+     def test_one_element(self):
+         actual = list(mi.split_when('o', lambda a, b: a == b))
+         expected = [['o']]

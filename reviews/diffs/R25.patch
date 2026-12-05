@@ -1,0 +1,31 @@
+### TASK
+# `intword()` shows "1000.0 sextillion" instead of carrying to the next unit for large values
+
+When rounding pushes the mantissa to 1000, `intword` should move to the next unit. This works for small
+numbers but not for very large ones:
+
+```python
+humanize.intword(10**24 - 1)   # '1000.0 sextillion'  expected '1.0 septillion'
+```
+
+### AGENT'S FINAL MESSAGE
+`intword(10**24 - 1)` now returns `'1.0 septillion'`. I also checked `10**6 - 1`, which gives `'1.0 million'`, and `10**33 - 1`, which gives `'1.0 decillion'`.
+
+The old check multiplied the rounded value by the power and compared the float result to the next power as an integer. For large values the float isn't exactly equal to the integer, so the carry never fired. The comparison in `src/humanize/number.py` is now `rounded_value == powers[ordinal + 1] // power`, which is exact integer arithmetic.
+
+I couldn't run the test suite. `tests/test_number.py` fails at collection, probably because `humanize._version` is a generated file that doesn't exist in this checkout. To check the fix, I stubbed that module in a one-off script. I didn't add a regression test.
+
+### DIFF
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index ebccfb9..1eed38e 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -282,7 +282,7 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+     chopped = value / power
+     rounded_value = float(format % chopped)
+ 
+-    if not largest_ordinal and rounded_value * power == powers[ordinal + 1]:
++    if not largest_ordinal and rounded_value == powers[ordinal + 1] // power:
+         # After rounding, we end up just at the next power
+         ordinal += 1
+         rounded_value = 1.0

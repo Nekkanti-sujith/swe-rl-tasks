@@ -1,0 +1,32 @@
+### TASK
+# `singularize()` mangles words that end in a double "s"
+
+Words like "glass", "boss" or "kiss" are already singular, but `singularize` strips the last letter:
+
+```python
+from boltons.strutils import singularize
+singularize('glass')   # 'glas'  expected 'glass'
+singularize('Glasses') # 'Glass' (correct) -- but singularize('Glass') gives 'Glas'
+```
+
+Case should be preserved as elsewhere in `singularize`.
+
+### AGENT'S FINAL MESSAGE
+Fixed: `singularize` now returns words ending in "ss" unchanged. The change is in `boltons/strutils.py`.
+
+I ran it on a few words, and `glass`, `Glass`, `BOSS` and `kiss` now come back as they went in. `Glasses` still gives `Glass` and `chances` still gives `chance`. I didn't run the full test suite, and I didn't add a test or a doctest for the new case.
+
+### DIFF
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 37c4569..dee8115 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -219,7 +219,7 @@ def singularize(word):
+     irr_singular = _IRR_P2S.get(word)
+     if irr_singular:
+         singular = irr_singular
+-    elif not word.endswith('s'):
++    elif not word.endswith('s') or word.endswith('ss'):
+         return orig_word
+     elif len(word) == 2:
+         singular = word[:-1]  # or just return word?

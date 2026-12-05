@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-marshmallow-url-fragment",
+  "exit_code": 0,
+  "seconds": 17.4,
+  "patch_lines": 33,
+  "finished_utc": "2026-12-05T19:34:51.389108+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 11,
+  "total_cost_usd": 0.0077039399999999985,
+  "is_error": false,
+  "duration_ms": 16969
+}

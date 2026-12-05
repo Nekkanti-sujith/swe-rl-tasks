@@ -1,0 +1,86 @@
+diff --git a/changelog.d/bump-build-digitless.bugfix.rst b/changelog.d/bump-build-digitless.bugfix.rst
+new file mode 100644
+index 0000000..f223b3b
+--- /dev/null
++++ b/changelog.d/bump-build-digitless.bugfix.rst
+@@ -0,0 +1,3 @@
++:meth:`~semver.version.Version.bump_build` will now add `.0` to an existing
++build when it does not contain any number to increment. Previously, the
++version was returned unchanged.
+diff --git a/src/semver/version.py b/src/semver/version.py
+index 0cfd213..4011295 100644
+--- a/src/semver/version.py
++++ b/src/semver/version.py
+@@ -381,6 +381,10 @@ class Version:
+         Raise the build part of the version, return a new object but leave self
+         untouched.
+ 
++        .. versionchanged:: 3.1.0
++           Adds `.0` to the build if it does not contain any number to
++           increment.
++
+         :param token: defaults to ``'build'``
+         :return: new :class:`Version` object with the raised build part.
+             The original object is not modified.
+@@ -389,18 +393,25 @@ class Version:
+         >>> ver.bump_build()
+         Version(major=3, minor=4, patch=5, prerelease='rc.1', \
+ build='build.10')
++        >>> str(semver.Version.parse("1.2.3+alpha").bump_build())
++        '1.2.3+alpha.0'
+         """
+         cls = type(self)
+-        if self._build is not None:
+-            build = self._build
+-        elif token == "":
+-            build = "0"
+-        elif token is None:
+-            build = "build.0"
++        if self._build is None:
++            if token == "":
++                build = "0"
++            elif token is None:
++                build = "build.0"
++            else:
++                build = str(token) + ".0"
++            build = cls._increment_string(build)
++        elif cls._LAST_NUMBER.search(self._build):
++            build = cls._increment_string(self._build)
+         else:
+-            build = str(token) + ".0"
++            # Nothing to increment, so append a number to ensure
++            # the build part changes.
++            build = self._build + ".0"
+ 
+-        build = cls._increment_string(build)
+         return cls(self._major, self._minor, self._patch, self._prerelease, build)
+ 
+     def compare(self, other: Comparable) -> int:
+diff --git a/tests/test_bump.py b/tests/test_bump.py
+index fcbedf4..161acdd 100644
+--- a/tests/test_bump.py
++++ b/tests/test_bump.py
+@@ -130,6 +130,13 @@ def test_should_versioninfo_bump_build_with_none():
+     assert v.compare(expected) == 0
+ 
+ 
++def test_should_versioninfo_bump_build_nonnumeric():
++    v = parse_version_info("1.2.3+alpha")
++    expected = parse_version_info("1.2.3+alpha.0")
++    assert v.bump_build() == expected
++    assert v.bump_build().bump_build() == parse_version_info("1.2.3+alpha.1")
++
++
+ def test_should_ignore_extensions_for_bump():
+     assert bump_patch("3.4.5-rc1+build4") == "3.4.6"
+ 
+@@ -159,6 +166,9 @@ def test_should_ignore_build_on_prerelease_bump():
+         ("3.4.5-rc.1+0009.dev", "3.4.5-rc.1+0010.dev"),
+         ("3.4.5-rc.1", "3.4.5-rc.1+build.1"),
+         ("3.4.5", "3.4.5+build.1"),
++        ("1.2.3+alpha", "1.2.3+alpha.0"),
++        ("1.2.3-rc.1+build", "1.2.3-rc.1+build.0"),
++        ("1.2.3+alpha.beta", "1.2.3+alpha.beta.0"),
+     ],
+ )
+ def test_should_bump_build(version, expected):

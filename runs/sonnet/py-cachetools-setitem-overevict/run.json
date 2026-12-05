@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-cachetools-setitem-overevict",
+  "exit_code": 0,
+  "seconds": 33.5,
+  "patch_lines": 23,
+  "finished_utc": "2026-12-05T19:23:17.117287+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 9,
+  "total_cost_usd": 0.10524120000000001,
+  "is_error": false,
+  "duration_ms": 33094
+}

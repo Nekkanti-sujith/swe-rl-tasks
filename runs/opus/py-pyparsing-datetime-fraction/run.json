@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-pyparsing-datetime-fraction",
+  "exit_code": 0,
+  "seconds": 50.8,
+  "patch_lines": 47,
+  "finished_utc": "2026-12-05T19:14:04.244317+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 9,
+  "total_cost_usd": 0.2425506,
+  "is_error": false,
+  "duration_ms": 50393
+}

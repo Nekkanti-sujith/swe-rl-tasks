@@ -1,0 +1,41 @@
+diff --git a/src/dateutil/relativedelta.py b/src/dateutil/relativedelta.py
+index ad0dbab..d289c8f 100644
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -208,11 +208,14 @@ class relativedelta:
+                 yday = nlyearday
+             elif yearday:
+                 yday = yearday
+-                if yearday > 59:
++                if 59 < yearday < 366:
+                     self.leapdays = -1
+             if yday:
+                 ydayidx = [31, 59, 90, 120, 151, 181, 212,
+                            243, 273, 304, 334, 366]
++                if yday == 366:
++                    # Day 366 is always December 31, so it must not be shifted by leapdays
++                    yday = 365
+                 for idx, ydays in enumerate(ydayidx):
+                     if yday <= ydays:
+                         self.month = idx+1
+diff --git a/tests/test_relativedelta.py b/tests/test_relativedelta.py
+index 5ea22e1..70c5164 100644
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -175,6 +175,16 @@ class RelativeDeltaTest(unittest.TestCase):
+         self.assertEqual(self.today+relativedelta(yearday=261),
+                          date(2003, 9, 18))
+ 
++    def testYearDayLastDayOfLeapYear(self):
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=366),
++                         date(2024, 12, 31))
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=365),
++                         date(2024, 12, 30))
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=60),
++                         date(2024, 2, 29))
++        self.assertEqual(date(2023, 1, 1)+relativedelta(yearday=366),
++                         date(2023, 12, 31))
++
+     def testYearDayBug(self):
+         # Tests a problem reported by Adam Ryan.
+         self.assertEqual(date(2010, 1, 1)+relativedelta(yearday=15),

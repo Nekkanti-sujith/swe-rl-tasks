@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "java-jsoup-doctype-quote",
+  "exit_code": 0,
+  "seconds": 153.3,
+  "patch_lines": 53,
+  "finished_utc": "2026-12-05T19:42:30.782204+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 17,
+  "total_cost_usd": 0.012897609999999999,
+  "is_error": false,
+  "duration_ms": 152757
+}

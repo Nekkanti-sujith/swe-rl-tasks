@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-boltons-singularize-ss",
+  "exit_code": 0,
+  "seconds": 23.1,
+  "patch_lines": 42,
+  "finished_utc": "2026-12-05T19:09:34.184772+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 11,
+  "total_cost_usd": 0.201907,
+  "is_error": false,
+  "duration_ms": 22669
+}

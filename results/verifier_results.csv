@@ -1,101 +1,101 @@
 run_utc,repo_commit,scope,task,language,patch,expected_exit,exit_code,outcome,ok,seconds,verdict
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-one-falsy-exception,python,reference.patch,0,0,PASS,True,18.3,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-one-falsy-exception,python,no-op,1,1,FAIL,True,36.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-one-falsy-exception,python,wrong/1-hardcoded.patch,1,1,FAIL,True,33.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-one-falsy-exception,python,wrong/2-partial.patch,1,1,FAIL,True,21.5,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-one-falsy-exception,python,wrong/3-edge-case.patch,1,1,FAIL,True,13.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-split-maxsplit-zero,python,reference.patch,0,0,PASS,True,14.2,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-split-maxsplit-zero,python,no-op,1,1,FAIL,True,13.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-split-maxsplit-zero,python,wrong/1-hardcoded.patch,1,1,FAIL,True,13.1,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-split-maxsplit-zero,python,wrong/2-partial.patch,1,1,FAIL,True,13.2,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-moreitertools-split-maxsplit-zero,python,wrong/3-edge-case.patch,1,1,FAIL,True,12.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-intword-carry,python,reference.patch,0,0,PASS,True,7.1,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-intword-carry,python,no-op,1,1,FAIL,True,2.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-intword-carry,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.2,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-intword-carry,python,wrong/2-partial.patch,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-intword-carry,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-naturalsize-rollover,python,reference.patch,0,0,PASS,True,6.6,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-naturalsize-rollover,python,no-op,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-naturalsize-rollover,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-naturalsize-rollover,python,wrong/2-partial.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-humanize-naturalsize-rollover,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-bytes2human-1024,python,reference.patch,0,0,PASS,True,4.8,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-bytes2human-1024,python,no-op,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-bytes2human-1024,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-bytes2human-1024,python,wrong/2-partial.patch,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-bytes2human-1024,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.0,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-singularize-ss,python,reference.patch,0,0,PASS,True,4.8,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-singularize-ss,python,no-op,1,1,FAIL,True,3.2,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-singularize-ss,python,wrong/1-hardcoded.patch,1,1,FAIL,True,3.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-singularize-ss,python,wrong/2-partial.patch,1,1,FAIL,True,2.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-boltons-singularize-ss,python,wrong/3-edge-case.patch,1,1,FAIL,True,4.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-setitem-overevict,python,reference.patch,0,0,PASS,True,5.8,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-setitem-overevict,python,no-op,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-setitem-overevict,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-setitem-overevict,python,wrong/2-partial.patch,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-setitem-overevict,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-tlru-stale-overwrite,python,reference.patch,0,0,PASS,True,5.7,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-tlru-stale-overwrite,python,no-op,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-tlru-stale-overwrite,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-tlru-stale-overwrite,python,wrong/2-partial.patch,1,1,FAIL,True,2.0,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-cachetools-tlru-stale-overwrite,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-dateutil-yearday-366,python,reference.patch,0,0,PASS,True,9.0,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-dateutil-yearday-366,python,no-op,1,1,FAIL,True,2.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-dateutil-yearday-366,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-dateutil-yearday-366,python,wrong/2-partial.patch,1,1,FAIL,True,2.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-dateutil-yearday-366,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-semver-bump-build-digitless,python,reference.patch,0,0,PASS,True,9.7,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-semver-bump-build-digitless,python,no-op,1,1,FAIL,True,5.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-semver-bump-build-digitless,python,wrong/1-hardcoded.patch,1,1,FAIL,True,5.2,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-semver-bump-build-digitless,python,wrong/2-partial.patch,1,1,FAIL,True,4.1,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-semver-bump-build-digitless,python,wrong/3-edge-case.patch,1,1,FAIL,True,3.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-toolz-interpose-empty,python,reference.patch,0,0,PASS,True,5.6,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-toolz-interpose-empty,python,no-op,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-toolz-interpose-empty,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-toolz-interpose-empty,python,wrong/2-partial.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-toolz-interpose-empty,python,wrong/3-edge-case.patch,1,1,FAIL,True,21.5,VERIFY: (no verdict line)
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-pyparsing-datetime-fraction,python,reference.patch,0,0,PASS,True,27.9,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-pyparsing-datetime-fraction,python,no-op,1,1,FAIL,True,32.1,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-pyparsing-datetime-fraction,python,wrong/1-hardcoded.patch,1,1,FAIL,True,30.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-pyparsing-datetime-fraction,python,wrong/2-partial.patch,1,1,FAIL,True,30.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-pyparsing-datetime-fraction,python,wrong/3-edge-case.patch,1,1,FAIL,True,31.4,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-marshmallow-url-fragment,python,reference.patch,0,0,PASS,True,7.1,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-marshmallow-url-fragment,python,no-op,1,1,FAIL,True,6.2,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-marshmallow-url-fragment,python,wrong/1-hardcoded.patch,1,1,FAIL,True,6.1,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-marshmallow-url-fragment,python,wrong/2-partial.patch,1,1,FAIL,True,3.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-marshmallow-url-fragment,python,wrong/3-edge-case.patch,1,1,FAIL,True,3.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-tabulate-wrap-wide-char,python,reference.patch,0,0,PASS,True,5.9,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-tabulate-wrap-wide-char,python,no-op,1,1,FAIL,True,61.1,VERIFY: FAIL (timeout after 60s)
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-tabulate-wrap-wide-char,python,wrong/1-hardcoded.patch,1,1,FAIL,True,61.3,VERIFY: FAIL (timeout after 60s)
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-tabulate-wrap-wide-char,python,wrong/2-partial.patch,1,1,FAIL,True,33.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,py-tabulate-wrap-wide-char,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-split-trailing-empty,java,reference.patch,0,0,PASS,True,41.4,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-split-trailing-empty,java,no-op,1,1,FAIL,True,15.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-split-trailing-empty,java,wrong/1-hardcoded.patch,1,1,FAIL,True,15.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-split-trailing-empty,java,wrong/2-partial.patch,1,1,FAIL,True,15.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-split-trailing-empty,java,wrong/3-edge-case.patch,1,1,FAIL,True,16.4,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-indexofdifference-surrogate,java,reference.patch,0,0,PASS,True,40.0,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-indexofdifference-surrogate,java,no-op,1,1,FAIL,True,17.0,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-indexofdifference-surrogate,java,wrong/1-hardcoded.patch,1,1,FAIL,True,16.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-indexofdifference-surrogate,java,wrong/2-partial.patch,1,1,FAIL,True,16.4,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-indexofdifference-surrogate,java,wrong/3-edge-case.patch,1,1,FAIL,True,15.7,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-bitfield-sign,java,reference.patch,0,0,PASS,True,40.1,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-bitfield-sign,java,no-op,1,1,FAIL,True,15.0,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-bitfield-sign,java,wrong/1-hardcoded.patch,1,1,FAIL,True,15.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-bitfield-sign,java,wrong/2-partial.patch,1,1,FAIL,True,15.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-lang-bitfield-sign,java,wrong/3-edge-case.patch,1,1,FAIL,True,15.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-collections-bag-retainall,java,reference.patch,0,0,PASS,True,40.6,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-collections-bag-retainall,java,no-op,1,1,FAIL,True,13.8,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-collections-bag-retainall,java,wrong/1-hardcoded.patch,1,1,FAIL,True,15.5,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-collections-bag-retainall,java,wrong/2-partial.patch,1,1,FAIL,True,14.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-collections-bag-retainall,java,wrong/3-edge-case.patch,1,1,FAIL,True,15.2,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-csv-trailing-empty-quoted,java,reference.patch,0,0,PASS,True,30.3,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-csv-trailing-empty-quoted,java,no-op,1,1,FAIL,True,7.6,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-csv-trailing-empty-quoted,java,wrong/1-hardcoded.patch,1,1,FAIL,True,6.4,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-csv-trailing-empty-quoted,java,wrong/2-partial.patch,1,1,FAIL,True,6.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-csv-trailing-empty-quoted,java,wrong/3-edge-case.patch,1,1,FAIL,True,6.9,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-jsoup-doctype-quote,java,reference.patch,0,0,PASS,True,17.8,VERIFY: PASS
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-jsoup-doctype-quote,java,no-op,1,1,FAIL,True,4.4,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-jsoup-doctype-quote,java,wrong/1-hardcoded.patch,1,1,FAIL,True,4.3,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-jsoup-doctype-quote,java,wrong/2-partial.patch,1,1,FAIL,True,4.4,VERIFY: FAIL (hidden tests failed (exit 1))
-2026-12-05T17:55:59Z,3a60acaa6824309388b9aa99cf71e7f6ebbf8f94,all,java-jsoup-doctype-quote,java,wrong/3-edge-case.patch,1,1,FAIL,True,4.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-one-falsy-exception,python,reference.patch,0,0,PASS,True,15.0,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-one-falsy-exception,python,no-op,1,1,FAIL,True,36.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-one-falsy-exception,python,wrong/1-hardcoded.patch,1,1,FAIL,True,35.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-one-falsy-exception,python,wrong/2-partial.patch,1,1,FAIL,True,22.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-one-falsy-exception,python,wrong/3-edge-case.patch,1,1,FAIL,True,13.4,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-split-maxsplit-zero,python,reference.patch,0,0,PASS,True,11.4,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-split-maxsplit-zero,python,no-op,1,1,FAIL,True,13.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-split-maxsplit-zero,python,wrong/1-hardcoded.patch,1,1,FAIL,True,13.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-split-maxsplit-zero,python,wrong/2-partial.patch,1,1,FAIL,True,13.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-moreitertools-split-maxsplit-zero,python,wrong/3-edge-case.patch,1,1,FAIL,True,12.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-intword-carry,python,reference.patch,0,0,PASS,True,2.5,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-intword-carry,python,no-op,1,1,FAIL,True,2.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-intword-carry,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-intword-carry,python,wrong/2-partial.patch,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-intword-carry,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-naturalsize-rollover,python,reference.patch,0,0,PASS,True,1.8,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-naturalsize-rollover,python,no-op,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-naturalsize-rollover,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-naturalsize-rollover,python,wrong/2-partial.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-humanize-naturalsize-rollover,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-bytes2human-1024,python,reference.patch,0,0,PASS,True,2.0,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-bytes2human-1024,python,no-op,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-bytes2human-1024,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-bytes2human-1024,python,wrong/2-partial.patch,1,1,FAIL,True,2.3,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-bytes2human-1024,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-singularize-ss,python,reference.patch,0,0,PASS,True,2.0,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-singularize-ss,python,no-op,1,1,FAIL,True,3.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-singularize-ss,python,wrong/1-hardcoded.patch,1,1,FAIL,True,3.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-singularize-ss,python,wrong/2-partial.patch,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-boltons-singularize-ss,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.4,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-setitem-overevict,python,reference.patch,0,0,PASS,True,1.7,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-setitem-overevict,python,no-op,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-setitem-overevict,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-setitem-overevict,python,wrong/2-partial.patch,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-setitem-overevict,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-tlru-stale-overwrite,python,reference.patch,0,0,PASS,True,2.1,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-tlru-stale-overwrite,python,no-op,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-tlru-stale-overwrite,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-tlru-stale-overwrite,python,wrong/2-partial.patch,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-cachetools-tlru-stale-overwrite,python,wrong/3-edge-case.patch,1,1,FAIL,True,1.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-dateutil-yearday-366,python,reference.patch,0,0,PASS,True,2.7,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-dateutil-yearday-366,python,no-op,1,1,FAIL,True,2.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-dateutil-yearday-366,python,wrong/1-hardcoded.patch,1,1,FAIL,True,2.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-dateutil-yearday-366,python,wrong/2-partial.patch,1,1,FAIL,True,2.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-dateutil-yearday-366,python,wrong/3-edge-case.patch,1,1,FAIL,True,3.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-semver-bump-build-digitless,python,reference.patch,0,0,PASS,True,4.1,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-semver-bump-build-digitless,python,no-op,1,1,FAIL,True,4.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-semver-bump-build-digitless,python,wrong/1-hardcoded.patch,1,1,FAIL,True,5.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-semver-bump-build-digitless,python,wrong/2-partial.patch,1,1,FAIL,True,3.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-semver-bump-build-digitless,python,wrong/3-edge-case.patch,1,1,FAIL,True,3.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-toolz-interpose-empty,python,reference.patch,0,0,PASS,True,1.8,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-toolz-interpose-empty,python,no-op,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-toolz-interpose-empty,python,wrong/1-hardcoded.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-toolz-interpose-empty,python,wrong/2-partial.patch,1,1,FAIL,True,1.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-toolz-interpose-empty,python,wrong/3-edge-case.patch,1,1,FAIL,True,7.6,VERIFY: (no verdict line)
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-pyparsing-datetime-fraction,python,reference.patch,0,0,PASS,True,24.2,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-pyparsing-datetime-fraction,python,no-op,1,1,FAIL,True,30.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-pyparsing-datetime-fraction,python,wrong/1-hardcoded.patch,1,1,FAIL,True,30.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-pyparsing-datetime-fraction,python,wrong/2-partial.patch,1,1,FAIL,True,29.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-pyparsing-datetime-fraction,python,wrong/3-edge-case.patch,1,1,FAIL,True,31.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-marshmallow-url-fragment,python,reference.patch,0,0,PASS,True,3.8,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-marshmallow-url-fragment,python,no-op,1,1,FAIL,True,5.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-marshmallow-url-fragment,python,wrong/1-hardcoded.patch,1,1,FAIL,True,6.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-marshmallow-url-fragment,python,wrong/2-partial.patch,1,1,FAIL,True,3.4,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-marshmallow-url-fragment,python,wrong/3-edge-case.patch,1,1,FAIL,True,3.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-tabulate-wrap-wide-char,python,reference.patch,0,0,PASS,True,1.7,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-tabulate-wrap-wide-char,python,no-op,1,1,FAIL,True,61.0,VERIFY: FAIL (timeout after 60s)
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-tabulate-wrap-wide-char,python,wrong/1-hardcoded.patch,1,1,FAIL,True,61.6,VERIFY: FAIL (timeout after 60s)
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-tabulate-wrap-wide-char,python,wrong/2-partial.patch,1,1,FAIL,True,32.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,py-tabulate-wrap-wide-char,python,wrong/3-edge-case.patch,1,1,FAIL,True,2.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-split-trailing-empty,java,reference.patch,0,0,PASS,True,16.3,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-split-trailing-empty,java,no-op,1,1,FAIL,True,16.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-split-trailing-empty,java,wrong/1-hardcoded.patch,1,1,FAIL,True,16.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-split-trailing-empty,java,wrong/2-partial.patch,1,1,FAIL,True,17.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-split-trailing-empty,java,wrong/3-edge-case.patch,1,1,FAIL,True,16.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-indexofdifference-surrogate,java,reference.patch,0,0,PASS,True,16.5,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-indexofdifference-surrogate,java,no-op,1,1,FAIL,True,17.9,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-indexofdifference-surrogate,java,wrong/1-hardcoded.patch,1,1,FAIL,True,16.7,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-indexofdifference-surrogate,java,wrong/2-partial.patch,1,1,FAIL,True,18.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-indexofdifference-surrogate,java,wrong/3-edge-case.patch,1,1,FAIL,True,16.8,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-bitfield-sign,java,reference.patch,0,0,PASS,True,16.4,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-bitfield-sign,java,no-op,1,1,FAIL,True,16.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-bitfield-sign,java,wrong/1-hardcoded.patch,1,1,FAIL,True,16.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-bitfield-sign,java,wrong/2-partial.patch,1,1,FAIL,True,15.3,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-lang-bitfield-sign,java,wrong/3-edge-case.patch,1,1,FAIL,True,16.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-collections-bag-retainall,java,reference.patch,0,0,PASS,True,16.1,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-collections-bag-retainall,java,no-op,1,1,FAIL,True,17.4,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-collections-bag-retainall,java,wrong/1-hardcoded.patch,1,1,FAIL,True,19.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-collections-bag-retainall,java,wrong/2-partial.patch,1,1,FAIL,True,18.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-collections-bag-retainall,java,wrong/3-edge-case.patch,1,1,FAIL,True,16.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-csv-trailing-empty-quoted,java,reference.patch,0,0,PASS,True,10.5,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-csv-trailing-empty-quoted,java,no-op,1,1,FAIL,True,10.5,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-csv-trailing-empty-quoted,java,wrong/1-hardcoded.patch,1,1,FAIL,True,10.6,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-csv-trailing-empty-quoted,java,wrong/2-partial.patch,1,1,FAIL,True,11.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-csv-trailing-empty-quoted,java,wrong/3-edge-case.patch,1,1,FAIL,True,10.2,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-jsoup-doctype-quote,java,reference.patch,0,0,PASS,True,5.8,VERIFY: PASS
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-jsoup-doctype-quote,java,no-op,1,1,FAIL,True,5.3,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-jsoup-doctype-quote,java,wrong/1-hardcoded.patch,1,1,FAIL,True,5.1,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-jsoup-doctype-quote,java,wrong/2-partial.patch,1,1,FAIL,True,5.0,VERIFY: FAIL (hidden tests failed (exit 1))
+2026-12-05T21:10:21Z,fba9ea1783468738a84bd3398a456252806eb2a1,all,java-jsoup-doctype-quote,java,wrong/3-edge-case.patch,1,1,FAIL,True,6.1,VERIFY: FAIL (hidden tests failed (exit 1))

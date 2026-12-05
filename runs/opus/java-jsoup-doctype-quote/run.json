@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "java-jsoup-doctype-quote",
+  "exit_code": 0,
+  "seconds": 40.0,
+  "patch_lines": 67,
+  "finished_utc": "2026-12-05T19:21:35.961411+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 15,
+  "total_cost_usd": 0.32514660000000006,
+  "is_error": false,
+  "duration_ms": 39643
+}

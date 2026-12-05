@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-dateutil-yearday-366",
+  "exit_code": 0,
+  "seconds": 57.2,
+  "patch_lines": 36,
+  "finished_utc": "2026-12-05T19:12:08.502738+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 11,
+  "total_cost_usd": 0.2877222,
+  "is_error": false,
+  "duration_ms": 56670
+}

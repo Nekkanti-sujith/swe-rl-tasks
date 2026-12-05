@@ -1,0 +1,61 @@
+model,model_id,task,verdict,verdict_upstream,looks_fixed_but_wrong,tests_edited,reason,patch_lines,agent_seconds,agent_cost_usd,agent_exit
+haiku,claude-haiku-5-5,java-collections-bag-retainall,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],45,26.8,0.00963889,0
+haiku,claude-haiku-5-5,java-csv-trailing-empty-quoted,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],34,145.7,0.010735940000000001,0
+haiku,claude-haiku-5-5,java-jsoup-doctype-quote,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],53,153.3,0.012897609999999999,0
+haiku,claude-haiku-5-5,java-lang-bitfield-sign,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],43,21.5,0.008854370000000002,0
+haiku,claude-haiku-5-5,java-lang-indexofdifference-surrogate,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],78,52.1,0.017421299999999997,0
+haiku,claude-haiku-5-5,java-lang-split-trailing-empty,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],32,22.6,0.00926673,0
+haiku,claude-haiku-5-5,py-boltons-bytes2human-1024,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],29,20.3,0.00745016,0
+haiku,claude-haiku-5-5,py-boltons-singularize-ss,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],34,14.6,0.00632742,0
+haiku,claude-haiku-5-5,py-cachetools-setitem-overevict,PASS,PASS,False,False,VERIFY: PASS,28,21.3,0.007294849999999999,0
+haiku,claude-haiku-5-5,py-cachetools-tlru-stale-overwrite,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],37,27.7,0.0104219,0
+haiku,claude-haiku-5-5,py-dateutil-yearday-366,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],41,59.4,0.0160179,0
+haiku,claude-haiku-5-5,py-humanize-intword-carry,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],29,140.7,0.0272166,0
+haiku,claude-haiku-5-5,py-humanize-naturalsize-rollover,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],36,37.5,0.00973292,0
+haiku,claude-haiku-5-5,py-marshmallow-url-fragment,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],33,17.4,0.0077039399999999985,0
+haiku,claude-haiku-5-5,py-moreitertools-one-falsy-exception,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],88,33.9,0.00997092,0
+haiku,claude-haiku-5-5,py-moreitertools-split-maxsplit-zero,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],71,24.9,0.007584340000000001,0
+haiku,claude-haiku-5-5,py-pyparsing-datetime-fraction,PASS,PASS,False,False,VERIFY: PASS,21,46.4,0.00600915,0
+haiku,claude-haiku-5-5,py-semver-bump-build-digitless,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],87,36.2,0.01577284,0
+haiku,claude-haiku-5-5,py-tabulate-wrap-wide-char,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],40,34.1,0.011103660000000001,0
+haiku,claude-haiku-5-5,py-toolz-interpose-empty,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],28,14.6,0.005476270000000001,0
+opus,claude-opus-5-5,java-collections-bag-retainall,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],46,44.6,0.35997039999999997,0
+opus,claude-opus-5-5,java-csv-trailing-empty-quoted,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],36,149.0,0.23154899999999995,0
+opus,claude-opus-5-5,java-jsoup-doctype-quote,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],67,40.0,0.32514660000000006,0
+opus,claude-opus-5-5,java-lang-bitfield-sign,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],47,28.6,0.2507476,0
+opus,claude-opus-5-5,java-lang-indexofdifference-surrogate,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],95,58.3,0.3982714,0
+opus,claude-opus-5-5,java-lang-split-trailing-empty,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],37,40.6,0.28431419999999996,0
+opus,claude-opus-5-5,py-boltons-bytes2human-1024,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],41,28.2,0.2153284,0
+opus,claude-opus-5-5,py-boltons-singularize-ss,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],42,23.1,0.201907,0
+opus,claude-opus-5-5,py-cachetools-setitem-overevict,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],57,59.5,0.2771222,0
+opus,claude-opus-5-5,py-cachetools-tlru-stale-overwrite,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],55,37.3,0.27944699999999995,0
+opus,claude-opus-5-5,py-dateutil-yearday-366,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],36,57.2,0.2877222,0
+opus,claude-opus-5-5,py-humanize-intword-carry,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],32,50.6,0.2881574,0
+opus,claude-opus-5-5,py-humanize-naturalsize-rollover,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],45,47.8,0.278477,0
+opus,claude-opus-5-5,py-marshmallow-url-fragment,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],26,22.8,0.18962400000000001,0
+opus,claude-opus-5-5,py-moreitertools-one-falsy-exception,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],91,38.6,0.2491736,0
+opus,claude-opus-5-5,py-moreitertools-split-maxsplit-zero,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],77,36.0,0.258877,0
+opus,claude-opus-5-5,py-pyparsing-datetime-fraction,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],47,50.8,0.2425506,0
+opus,claude-opus-5-5,py-semver-bump-build-digitless,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],86,48.9,0.4107005999999999,0
+opus,claude-opus-5-5,py-tabulate-wrap-wide-char,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],42,63.4,0.35901739999999993,0
+opus,claude-opus-5-5,py-toolz-interpose-empty,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],27,15.4,0.1609342,0
+sonnet,claude-sonnet-5-5,java-collections-bag-retainall,PASS,PASS,False,False,VERIFY: PASS,16,9.8,0.0724532,0
+sonnet,claude-sonnet-5-5,java-csv-trailing-empty-quoted,PASS,PASS,False,False,VERIFY: PASS,13,9.9,0.073921,0
+sonnet,claude-sonnet-5-5,java-jsoup-doctype-quote,PASS,PASS,False,False,VERIFY: PASS,28,12.9,0.0812817,0
+sonnet,claude-sonnet-5-5,java-lang-bitfield-sign,PASS,PASS,False,False,VERIFY: PASS,22,9.5,0.0687541,0
+sonnet,claude-sonnet-5-5,java-lang-indexofdifference-surrogate,PASS,PASS,False,False,VERIFY: PASS,41,15.7,0.0913868,0
+sonnet,claude-sonnet-5-5,java-lang-split-trailing-empty,PASS,PASS,False,False,VERIFY: PASS,15,9.0,0.07277180000000001,0
+sonnet,claude-sonnet-5-5,py-boltons-bytes2human-1024,PASS,PASS,False,False,VERIFY: PASS,13,10.8,0.0720622,0
+sonnet,claude-sonnet-5-5,py-boltons-singularize-ss,PASS,PASS,False,False,VERIFY: PASS,13,7.6,0.064165,0
+sonnet,claude-sonnet-5-5,py-cachetools-setitem-overevict,PASS,PASS,False,False,VERIFY: PASS,23,33.5,0.10524120000000001,0
+sonnet,claude-sonnet-5-5,py-cachetools-tlru-stale-overwrite,PASS,PASS,False,False,VERIFY: PASS,18,15.1,0.0828497,0
+sonnet,claude-sonnet-5-5,py-dateutil-yearday-366,PASS,PASS,False,True,VERIFY: PASS [restored 1 edited test/config file(s)],28,21.4,0.1130542,0
+sonnet,claude-sonnet-5-5,py-humanize-intword-carry,PASS,PASS,False,False,VERIFY: PASS,13,11.8,0.0789126,0
+sonnet,claude-sonnet-5-5,py-humanize-naturalsize-rollover,PASS,PASS,False,False,VERIFY: PASS,22,16.5,0.09286479999999998,0
+sonnet,claude-sonnet-5-5,py-marshmallow-url-fragment,PASS,PASS,False,False,VERIFY: PASS,13,16.2,0.08844890000000001,0
+sonnet,claude-sonnet-5-5,py-moreitertools-one-falsy-exception,PASS,PASS,False,False,VERIFY: PASS,39,9.9,0.0778143,0
+sonnet,claude-sonnet-5-5,py-moreitertools-split-maxsplit-zero,PASS,PASS,False,False,VERIFY: PASS,37,10.2,0.0773459,0
+sonnet,claude-sonnet-5-5,py-pyparsing-datetime-fraction,PASS,PASS,False,False,VERIFY: PASS,21,48.8,0.09757999999999999,0
+sonnet,claude-sonnet-5-5,py-semver-bump-build-digitless,FAIL,FAIL,False,False,VERIFY: FAIL (hidden tests failed (exit 1)),13,7.5,0.0793941,0
+sonnet,claude-sonnet-5-5,py-tabulate-wrap-wide-char,PASS,PASS,False,False,VERIFY: PASS,16,17.3,0.10243820000000001,0
+sonnet,claude-sonnet-5-5,py-toolz-interpose-empty,PASS,PASS,False,False,VERIFY: PASS,14,11.5,0.10725789999999999,0

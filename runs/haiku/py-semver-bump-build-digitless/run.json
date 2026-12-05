@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-semver-bump-build-digitless",
+  "exit_code": 0,
+  "seconds": 36.2,
+  "patch_lines": 87,
+  "finished_utc": "2026-12-05T19:33:32.481868+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 16,
+  "total_cost_usd": 0.01577284,
+  "is_error": false,
+  "duration_ms": 35700
+}

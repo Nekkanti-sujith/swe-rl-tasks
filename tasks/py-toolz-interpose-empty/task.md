@@ -1,3 +1,6 @@
-# py-toolz-interpose-empty
+# `interpose()` raises `StopIteration` on an empty sequence
 
-TBD: write from the upstream issue, never from the fix diff.
+```python
+from toolz import interpose
+list(interpose("a", []))   # raises StopIteration, expected []
+```

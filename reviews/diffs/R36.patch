@@ -1,0 +1,63 @@
+### TASK
+# A quoted empty last field is dropped when `trailingDelimiter` is enabled
+
+With `setTrailingDelimiter(true)`, the empty field created by a trailing delimiter is dropped. But a
+quoted empty field (`""`) is a real value and is dropped too:
+
+```java
+CSVFormat format = CSVFormat.DEFAULT.builder().setTrailingDelimiter(true).get();
+CSVParser.parse("a,b,\"\"", format).iterator().next().size();   // 2  expected 3
+```
+
+### AGENT'S FINAL MESSAGE
+I fixed it with a one-line change, but I couldn't run any tests: this machine has no Maven and no Java runtime.
+
+**Cause:** in `CSVParser.addRecordValue` (`src/main/java/org/apache/commons/csv/CSVParser.java:583`), when `trailingDelimiter` is on, the last field of a record is dropped whenever it's empty. A quoted `""` also gives an empty string, so it was dropped just like the empty field left by a trailing comma.
+
+**Fix:** the last field is now dropped only if it's empty *and* wasn't quoted. The lexer already records this on the token as `isQuoted`, and that flag is reset for each field:
+
+```java
+if (lastRecord && input.isEmpty() && !reusableToken.isQuoted && format.getTrailingDelimiter()) {
+```
+
+So `a,b,""` now gives 3 fields (`a`, `b`, `""`), while `c,d,` still gives 2.
+
+**Test:** I added `testTrailingDelimiterKeepsQuotedEmptyLastField` to `CSVParserTest`. It covers a quoted empty last field, an unquoted trailing delimiter, and a record made only of quoted empty fields. Please run it, along with the existing `testTrailingDelimiter`, with `mvn test -Dtest=CSVParserTest` on a machine that has Java and Maven.
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/csv/CSVParser.java b/src/main/java/org/apache/commons/csv/CSVParser.java
+index 83b6017..b6c3ff8 100644
+--- a/src/main/java/org/apache/commons/csv/CSVParser.java
++++ b/src/main/java/org/apache/commons/csv/CSVParser.java
+@@ -580,7 +580,7 @@ public final class CSVParser implements Iterable<CSVRecord>, Closeable {
+ 
+     private void addRecordValue(final boolean lastRecord) {
+         final String input = format.trim(reusableToken.content.toString());
+-        if (lastRecord && input.isEmpty() && format.getTrailingDelimiter()) {
++        if (lastRecord && input.isEmpty() && !reusableToken.isQuoted && format.getTrailingDelimiter()) {
+             return;
+         }
+         recordList.add(handleNull(input));
+diff --git a/src/test/java/org/apache/commons/csv/CSVParserTest.java b/src/test/java/org/apache/commons/csv/CSVParserTest.java
+index 309a073..b30b1f1 100644
+--- a/src/test/java/org/apache/commons/csv/CSVParserTest.java
++++ b/src/test/java/org/apache/commons/csv/CSVParserTest.java
+@@ -1949,6 +1949,18 @@ class CSVParserTest {
+         }
+     }
+ 
++    @Test
++    void testTrailingDelimiterKeepsQuotedEmptyLastField() throws Exception {
++        final CSVFormat format = CSVFormat.DEFAULT.builder().setTrailingDelimiter(true).get();
++        try (CSVParser parser = CSVParser.parse("a,b,\"\"\nc,d,\n\"\",\"\",\"\"", format)) {
++            final List<CSVRecord> records = parser.getRecords();
++            assertEquals(3, records.size());
++            assertArrayEquals(new String[] { "a", "b", "" }, records.get(0).values());
++            assertArrayEquals(new String[] { "c", "d" }, records.get(1).values());
++            assertArrayEquals(new String[] { "", "", "" }, records.get(2).values());
++        }
++    }
++
+     @Test
+     void testTrim() throws Exception {
+         final Reader in = new StringReader("a,a,a\n\" 1 \",\" 2 \",\" 3 \"\nx,y,z");

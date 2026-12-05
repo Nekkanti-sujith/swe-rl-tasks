@@ -1,0 +1,39 @@
+### TASK
+# `TLRUCache` silently keeps the old value when a key is overwritten with an already-expired value
+
+If the new value's time-to-use is already expired, the assignment is skipped -- but the *previous* value
+stays in the cache, so the caller keeps reading stale data:
+
+```python
+cache = TLRUCache(maxsize=2, ttu=lambda k, v, t: t + v, timer=my_timer)
+cache[1] = 5
+cache[1] = 0      # expires immediately
+cache.get(1)      # 5 -- expected None; the key should no longer be present
+```
+
+### AGENT'S FINAL MESSAGE
+Overwriting a key with an already-expired value now removes the old value. Your example returns `None` for `cache.get(1)`, with `len` and `currsize` both 0.
+
+The fix is in `TLRUCache.__setitem__` in `src/cachetools/__init__.py`. When the new value's time-to-use is already expired, it now deletes any existing entry for the key before returning. If the old entry was itself already expired, the delete raises `KeyError`, which I catch and ignore.
+
+All 290 tests pass when run with `PYTHONPATH=src`. Plain `pytest` couldn't import the package here, so every test module failed at collection until I set that. I didn't add a regression test for this case.
+
+### DIFF
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 350122c..b27addf 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -631,7 +631,12 @@ class TLRUCache(_TimedCache):
+         with self.timer as time:
+             expires = self.__ttu(key, value, time)
+             if not (time < expires):
+-                return  # skip expired items
++                # skip expired items, but drop any previous value
++                try:
++                    self.__delitem__(key)
++                except KeyError:
++                    pass
++                return
+             self.expire(time)
+             cache_setitem(self, key, value)
+         # removing an existing item would break the heap structure, so

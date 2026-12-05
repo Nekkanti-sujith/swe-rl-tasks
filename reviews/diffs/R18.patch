@@ -1,0 +1,63 @@
+### TASK
+# `intword()` shows "1000.0 sextillion" instead of carrying to the next unit for large values
+
+When rounding pushes the mantissa to 1000, `intword` should move to the next unit. This works for small
+numbers but not for very large ones:
+
+```python
+humanize.intword(10**24 - 1)   # '1000.0 sextillion'  expected '1.0 septillion'
+```
+
+### AGENT'S FINAL MESSAGE
+Fixed: `intword(10**24 - 1)` now returns `'1.0 septillion'` instead of `'1000.0 sextillion'`.
+
+**Cause:** In `src/humanize/number.py:285`, the carry check multiplied the rounded float by the unit and compared it exactly to the integer for the next unit: `rounded_value * power == powers[ordinal + 1]`. That works while the numbers are small enough for a float to hold them exactly. But `1000.0 * 10**21` gives the float `1e24`, which is not exactly the integer `10**24`, so the comparison failed and no carry happened.
+
+**Fix:** The check now compares the rounded value against the ratio between the two units:
+
+```python
+if not largest_ordinal and rounded_value >= powers[ordinal + 1] / power:
+```
+
+For the normal 1000× steps, that ratio is exactly `1000.0`. It also handles the uneven jump from decillion to googol: `10**100 - 1` now gives `'1.0 googol'`. Using `>=` instead of `==` also makes the check safe if rounding ever overshoots.
+
+**Tests:** I added regression cases to `tests/test_number.py` for 10ⁿ−1 at sextillion, septillion, octillion, nonillion, decillion and googol, plus a negative value and the `%.0f` format.
+- With the fix: 733 passed, 110 skipped.
+- Without the fix, 7 of the new cases fail.
+- I left out `tests/test_benchmarks.py` because the `pytest-benchmark` plugin isn't installed (`fixture 'benchmark' not found`). Those errors have nothing to do with this change.
+
+The package has to be installed before it can be imported, so I ran the tests in a throwaway venv at `/tmp/hvenv` (safe to delete). The repo only has the two edited files, and nothing is committed.
+
+### DIFF
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index ebccfb9..0e34ff9 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -282,7 +282,7 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+     chopped = value / power
+     rounded_value = float(format % chopped)
+ 
+-    if not largest_ordinal and rounded_value * power == powers[ordinal + 1]:
++    if not largest_ordinal and rounded_value >= powers[ordinal + 1] / power:
+         # After rounding, we end up just at the next power
+         ordinal += 1
+         rounded_value = 1.0
+diff --git a/tests/test_number.py b/tests/test_number.py
+index 755e29e..3fc482b 100644
+--- a/tests/test_number.py
++++ b/tests/test_number.py
+@@ -142,6 +142,14 @@ def test_intword_powers() -> None:
+         (["1234567", "%.3f"], "1.235 million"),
+         (["999500", "%.0f"], "1 million"),
+         (["999499", "%.0f"], "999 thousand"),
++        ([10**21 - 1], "1.0 sextillion"),
++        ([10**24 - 1], "1.0 septillion"),
++        ([-(10**24 - 1)], "-1.0 septillion"),
++        ([10**27 - 1], "1.0 octillion"),
++        ([10**30 - 1], "1.0 nonillion"),
++        ([10**33 - 1], "1.0 decillion"),
++        ([10**24 - 1, "%.0f"], "1 septillion"),
++        ([10**100 - 1], "1.0 googol"),
+     ],
+ )
+ def test_intword(test_args: list[str], expected: str) -> None:

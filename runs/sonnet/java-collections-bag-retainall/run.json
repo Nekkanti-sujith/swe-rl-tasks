@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "java-collections-bag-retainall",
+  "exit_code": 0,
+  "seconds": 9.8,
+  "patch_lines": 16,
+  "finished_utc": "2026-12-05T19:26:10.988674+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 5,
+  "total_cost_usd": 0.0724532,
+  "is_error": false,
+  "duration_ms": 9169
+}

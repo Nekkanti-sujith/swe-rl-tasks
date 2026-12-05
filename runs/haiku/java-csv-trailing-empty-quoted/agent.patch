@@ -1,0 +1,34 @@
+diff --git a/src/main/java/org/apache/commons/csv/CSVParser.java b/src/main/java/org/apache/commons/csv/CSVParser.java
+index 83b6017..fc5cf61 100644
+--- a/src/main/java/org/apache/commons/csv/CSVParser.java
++++ b/src/main/java/org/apache/commons/csv/CSVParser.java
+@@ -580,7 +580,7 @@ public final class CSVParser implements Iterable<CSVRecord>, Closeable {
+ 
+     private void addRecordValue(final boolean lastRecord) {
+         final String input = format.trim(reusableToken.content.toString());
+-        if (lastRecord && input.isEmpty() && format.getTrailingDelimiter()) {
++        if (lastRecord && input.isEmpty() && format.getTrailingDelimiter() && !reusableToken.isQuoted) {
+             return;
+         }
+         recordList.add(handleNull(input));
+diff --git a/src/test/java/org/apache/commons/csv/CSVParserTest.java b/src/test/java/org/apache/commons/csv/CSVParserTest.java
+index 309a073..3786079 100644
+--- a/src/test/java/org/apache/commons/csv/CSVParserTest.java
++++ b/src/test/java/org/apache/commons/csv/CSVParserTest.java
+@@ -1949,6 +1949,16 @@ class CSVParserTest {
+         }
+     }
+ 
++    @Test
++    void testTrailingDelimiterQuotedEmptyLastField() throws Exception {
++        final CSVFormat format = CSVFormat.DEFAULT.builder().setTrailingDelimiter(true).get();
++        try (CSVParser parser = CSVParser.parse("a,b,\"\"", format)) {
++            final CSVRecord record = parser.iterator().next();
++            assertEquals(3, record.size());
++            assertEquals("", record.get(2));
++        }
++    }
++
+     @Test
+     void testTrim() throws Exception {
+         final Reader in = new StringReader("a,a,a\n\" 1 \",\" 2 \",\" 3 \"\nx,y,z");

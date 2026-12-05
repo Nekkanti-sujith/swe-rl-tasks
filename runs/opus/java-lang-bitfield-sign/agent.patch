@@ -1,0 +1,47 @@
+diff --git a/src/main/java/org/apache/commons/lang3/BitField.java b/src/main/java/org/apache/commons/lang3/BitField.java
+index 91ed6ca..177a84d 100644
+--- a/src/main/java/org/apache/commons/lang3/BitField.java
++++ b/src/main/java/org/apache/commons/lang3/BitField.java
+@@ -196,7 +196,7 @@ public short getShortValue(final short holder) {
+      * @see #setValue(int,int)
+      */
+     public int getValue(final int holder) {
+-        return getRawValue(holder) >> shiftCount;
++        return getRawValue(holder) >>> shiftCount;
+     }
+ 
+     /**
+@@ -212,7 +212,7 @@ public int getValue(final int holder) {
+      * @since 3.21.0
+      */
+     public long getValue(final long holder) {
+-        return getRawValue(holder) >> shiftCount;
++        return getRawValue(holder) >>> shiftCount;
+     }
+ 
+     /**
+diff --git a/src/test/java/org/apache/commons/lang3/BitFieldTest.java b/src/test/java/org/apache/commons/lang3/BitFieldTest.java
+index c91f925..2bc41b0 100644
+--- a/src/test/java/org/apache/commons/lang3/BitFieldTest.java
++++ b/src/test/java/org/apache/commons/lang3/BitFieldTest.java
+@@ -141,6 +141,20 @@ void testGetValue() {
+         assertEquals(BF_ZERO.getValue(0), 0);
+     }
+ 
++    /**
++     * Tests that {@link BitField#getValue(int)} and {@link BitField#getValue(long)} return the selected bits unsigned when the field includes the top bit.
++     */
++    @Test
++    void testGetValueTopBit() {
++        assertEquals(1, new BitField(0x80000000).getValue(-1));
++        assertEquals(0xF, new BitField(0xF0000000).getValue(-1));
++        assertEquals(1, new BitField(0x8000).getShortValue((short) -1));
++        assertEquals(1L, new BitField(0x8000000000000000L).getValue(-1L));
++        assertEquals(0xFL, new BitField(0xF000000000000000L).getValue(-1L));
++        assertEquals(-1L, new BitField(-1L).getValue(-1L));
++        assertEquals(-1, new BitField(-1).getValue(-1));
++    }
++
+     /**
+      * Tests that an int mask with the high bit set is treated as 32 unsigned bits on the long methods, instead of being sign-extended into bits 32-63.
+      */

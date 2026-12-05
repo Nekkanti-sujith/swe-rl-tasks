@@ -1,3 +1,9 @@
-# py-semver-bump-build-digitless
+# `bump_build()` returns an unchanged version when the build metadata has no digits
 
-TBD: write from the upstream issue, never from the fix diff.
+```python
+from semver import Version
+Version.parse("1.2.3+alpha").bump_build()   # 1.2.3+alpha (unchanged)
+```
+
+Bumping must always change the build part. The analogous prerelease case was fixed by appending ".0"
+when there is no number to increment; `bump_build()` should behave the same way.

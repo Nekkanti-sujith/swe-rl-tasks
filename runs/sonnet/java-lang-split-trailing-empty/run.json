@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "java-lang-split-trailing-empty",
+  "exit_code": 0,
+  "seconds": 9.0,
+  "patch_lines": 15,
+  "finished_utc": "2026-12-05T19:25:33.905393+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 4,
+  "total_cost_usd": 0.07277180000000001,
+  "is_error": false,
+  "duration_ms": 8424
+}

@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-toolz-interpose-empty",
+  "exit_code": 0,
+  "seconds": 14.6,
+  "patch_lines": 28,
+  "finished_utc": "2026-12-05T19:33:47.166235+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 7,
+  "total_cost_usd": 0.005476270000000001,
+  "is_error": false,
+  "duration_ms": 13776
+}

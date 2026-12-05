@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "java-lang-indexofdifference-surrogate",
+  "exit_code": 0,
+  "seconds": 52.1,
+  "patch_lines": 78,
+  "finished_utc": "2026-12-05T19:36:41.448741+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 19,
+  "total_cost_usd": 0.017421299999999997,
+  "is_error": false,
+  "duration_ms": 51569
+}

@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-cachetools-tlru-stale-overwrite",
+  "exit_code": 0,
+  "seconds": 27.7,
+  "patch_lines": 37,
+  "finished_utc": "2026-12-05T19:31:56.606293+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 13,
+  "total_cost_usd": 0.0104219,
+  "is_error": false,
+  "duration_ms": 27252
+}

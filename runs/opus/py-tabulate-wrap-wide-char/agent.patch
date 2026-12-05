@@ -1,0 +1,42 @@
+diff --git a/tabulate/__init__.py b/tabulate/__init__.py
+index b9f9f56..abc62de 100644
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -2739,6 +2739,13 @@ class _CustomTextWrap(textwrap.TextWrapper):
+             stripped_chunk = _strip_ansi(chunk)
+             while i <= len(stripped_chunk) and self._len(stripped_chunk[:i]) <= space_left:
+                 i = i + 1
++            # If not even the first character fits (e.g. a wide character in a
++            # column narrower than two cells) and the line is still empty,
++            # take it anyway; otherwise no progress is made and wrapping never
++            # terminates. If the line already has content, leave the chunk
++            # untouched so it starts on the next line instead.
++            if i == 1 and not cur_line:
++                i = 2
+             # Consider escape codes when breaking words up
+             total_escape_len = 0
+             last_group = 0
+diff --git a/test/test_textwrapper.py b/test/test_textwrapper.py
+index 6f77cb7..ca210bf 100644
+--- a/test/test_textwrapper.py
++++ b/test/test_textwrapper.py
+@@ -77,6 +77,19 @@ def test_wrap_wide_char_longword():
+     assert_equal(expected, result)
+ 
+ 
++def test_wrap_wide_char_narrower_than_char():
++    """TextWrapper: wrapping wide chars into a width smaller than one char"""
++    try:
++        import wcwidth  # noqa: F401
++    except ImportError:
++        skip("test_wrap_wide_char_narrower_than_char is skipped")
++
++    assert_equal(["한", "글"], CTW(width=1).wrap("한글"))
++    # A wide char that does not fit after narrow text starts a new line
++    assert_equal(["a", "한", "글"], CTW(width=2).wrap("a한글"))
++    assert_equal(["a한", "글b"], CTW(width=3).wrap("a한글b"))
++
++
+ def test_wrap_mixed_string():
+     """TextWrapper: wrapping string with mix of wide and non-wide chars"""
+     try:

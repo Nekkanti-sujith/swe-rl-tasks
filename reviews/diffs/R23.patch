@@ -1,0 +1,106 @@
+### TASK
+# `StringUtils.indexOfDifference` can split a surrogate pair
+
+U+10400 and U+10401 share the same high surrogate. The reported difference index points into the middle
+of the pair:
+
+```java
+String a = new String(Character.toChars(0x10400));
+String b = new String(Character.toChars(0x10401));
+StringUtils.indexOfDifference(a, b);   // 1  expected 0
+StringUtils.difference(a, b);          // a lone low surrogate, expected b
+StringUtils.getCommonPrefix(a, b);     // a lone high surrogate, expected ""
+```
+
+### AGENT'S FINAL MESSAGE
+`indexOfDifference` no longer returns an index that falls between the two halves of a surrogate pair. I could not compile or run the tests: Maven isn't installed and the Java runtime here is a stub. The change is checked only by reading the code.
+
+**The fix** is in `src/main/java/org/apache/commons/lang3/StringUtils.java`. Both overloads now pass their result through a new private helper, `avoidSplittingSurrogatePair`. If the code unit just before the difference is a high surrogate and a low surrogate sits at the difference point in any of the inputs, the index moves back by one. That covers the pairwise `indexOfDifference(CharSequence, CharSequence)` and the varargs `indexOfDifference(CharSequence...)`. `difference` and `getCommonPrefix` both build on these, so they are fixed too.
+
+For your example, `indexOfDifference(a, b)` now returns 0, `difference(a, b)` returns `b`, and `getCommonPrefix(a, b)` returns `""`.
+
+**Behaviour I chose for unpaired surrogates:** a lone high surrogate that is followed by a non-low-surrogate character is left alone, so `indexOfDifference("\uD800x", "\uD800y")` still returns 1. I only back up when the other input actually has a low surrogate at that position.
+
+**Test:** I added `testDifferenceAndCommonPrefix_SurrogatePairs` to `StringUtilsTest.java`. It covers the reported cases, the varargs overload, a lone high surrogate against a pair, and a shared pair staying in the common prefix. It has not been run.
+
+To verify, run `mvn test -Dtest=StringUtilsTest` in the repo with a JDK and Maven installed.
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index 4cc5ab7..f77c447 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -3006,9 +3006,9 @@ public static int indexOfDifference(final CharSequence... css) {
+             // we compared all of the characters up to the length of the
+             // shortest string and didn't find a match, but the string lengths
+             // vary, so return the length of the shortest string.
+-            return shortestStrLen;
++            return avoidSplittingSurrogatePair(shortestStrLen, css);
+         }
+-        return firstDiff;
++        return avoidSplittingSurrogatePair(firstDiff, css);
+     }
+ 
+     /**
+@@ -3049,11 +3049,31 @@ public static int indexOfDifference(final CharSequence cs1, final CharSequence c
+             }
+         }
+         if (i < cs2.length() || i < cs1.length()) {
+-            return i;
++            return avoidSplittingSurrogatePair(i, cs1, cs2);
+         }
+         return INDEX_NOT_FOUND;
+     }
+ 
++    /**
++     * Moves a difference index back one code unit if it would split a surrogate pair.
++     *
++     * @param index the index of the first difference, all CharSequences are known to be equal before it.
++     * @param css   the CharSequences being compared, none of them null.
++     * @return {@code index - 1} if the code unit before {@code index} is a high surrogate and a low surrogate follows it in one of the
++     *         CharSequences, otherwise {@code index}.
++     */
++    private static int avoidSplittingSurrogatePair(final int index, final CharSequence... css) {
++        if (index <= 0 || !Character.isHighSurrogate(css[0].charAt(index - 1))) {
++            return index;
++        }
++        for (final CharSequence cs : css) {
++            if (index < cs.length() && Character.isLowSurrogate(cs.charAt(index))) {
++                return index - 1;
++            }
++        }
++        return index;
++    }
++
+     /**
+      * Case insensitive find of the first index within a CharSequence.
+      *
+diff --git a/src/test/java/org/apache/commons/lang3/StringUtilsTest.java b/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+index 9a32ce0..f2a4631 100644
+--- a/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
++++ b/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+@@ -579,6 +579,24 @@ void testDifferenceAt_StringString() {
+         assertEquals(0, StringUtils.indexOfDifference("i am a robot", "you are a robot"));
+     }
+ 
++    @Test
++    void testDifferenceAndCommonPrefix_SurrogatePairs() {
++        final String a = new String(Character.toChars(0x10400));
++        final String b = new String(Character.toChars(0x10401));
++        assertEquals(0, StringUtils.indexOfDifference(a, b));
++        assertEquals(0, StringUtils.indexOfDifference(a, b, a));
++        assertEquals(b, StringUtils.difference(a, b));
++        assertEquals("", StringUtils.getCommonPrefix(a, b));
++        assertEquals("", StringUtils.getCommonPrefix(a, b, a));
++        // a lone high surrogate that is the start of a pair in the other string
++        assertEquals(0, StringUtils.indexOfDifference("\uD800", a));
++        assertEquals(0, StringUtils.indexOfDifference(a, "\uD800"));
++        assertEquals("", StringUtils.getCommonPrefix("\uD800", a));
++        // a shared pair is still part of the common prefix
++        assertEquals(a, StringUtils.getCommonPrefix(a + "x", a + "y"));
++        assertEquals(1, StringUtils.indexOfDifference("\uD800x", "\uD800y"));
++    }
++
+     /**
+      * A sanity check for {@link StringUtils#EMPTY}.
+      */

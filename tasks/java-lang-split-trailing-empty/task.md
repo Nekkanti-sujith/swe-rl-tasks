@@ -1,3 +1,9 @@
-# java-lang-split-trailing-empty
+# `StringUtils.splitByWholeSeparator` returns a trailing empty token
 
-TBD: write from the upstream issue, never from the fix diff.
+Leading and adjacent separators produce no empty tokens, but a trailing separator does:
+
+```java
+StringUtils.splitByWholeSeparator("a:b:", ":")   // ["a", "b", ""]  expected ["a", "b"]
+```
+
+`splitByWholeSeparatorPreserveAllTokens` should keep preserving all tokens.

@@ -1,0 +1,46 @@
+### TASK
+# `naturalsize()` shows "1000.0 kB" instead of "1.0 MB" at unit boundaries
+
+The suffix is chosen before rounding, so values just below a boundary render with a mantissa of 1000:
+
+```python
+humanize.naturalsize(999999)               # '1000.0 kB'  expected '1.0 MB'
+humanize.naturalsize(1024**2 - 1, True)    # '1024.0 KiB' expected '1.0 MiB'
+```
+
+### AGENT'S FINAL MESSAGE
+`naturalsize()` now rolls over to the next suffix when rounding pushes the number up to the base. I fixed it in `src/humanize/filesize.py`.
+
+The two cases from the issue now give the expected output:
+- `naturalsize(999999)` returns `1.0 MB`.
+- `naturalsize(1024**2 - 1, True)` returns `1.0 MiB`.
+
+I also checked a negative value (`-999999` gives `-1.0 MB`) and GNU mode (`1024**2 - 1` gives `1.0M`). The 70 tests in `tests/test_filesize.py` pass. I didn't add a regression test for these cases.
+
+After formatting, the code checks whether the number printed is at least the base. If it is, it moves to the next suffix and formats again. This also works with custom `format` strings. If a custom format produces text that isn't a plain number, the check is skipped and the old behaviour applies.
+
+The package wasn't installed and `_version.py` is generated, so I created a stub `_version.py` to run the checks. I deleted it afterwards, so the only change in the working tree is `filesize.py`.
+
+### DIFF
+diff --git a/src/humanize/filesize.py b/src/humanize/filesize.py
+index c495fed..6978c9d 100644
+--- a/src/humanize/filesize.py
++++ b/src/humanize/filesize.py
+@@ -98,5 +98,16 @@ def naturalsize(
+ 
+     exp = int(min(log(abs_bytes, base), len(suffix)))
+     space = "" if gnu else " "
+-    ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
++    formatted = format % (bytes_ / (base**exp))
++    # Rounding may carry the mantissa up to the base (e.g. "1000.0 kB"),
++    # in which case use the next suffix instead.
++    if exp < len(suffix):
++        try:
++            rolled_over = abs(float(formatted)) >= base
++        except ValueError:
++            rolled_over = False
++        if rolled_over:
++            exp += 1
++            formatted = format % (bytes_ / (base**exp))
++    ret: str = formatted + space + _(suffix[exp - 1])
+     return ret

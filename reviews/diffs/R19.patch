@@ -1,0 +1,60 @@
+### TASK
+# `split_before` / `split_after` / `split_when` yield `[[]]` for empty input when `maxsplit=0`
+
+With `maxsplit=-1` an empty input produces no chunks, but with `maxsplit=0` it produces one empty chunk:
+
+```python
+list(mi.split_before([], lambda x: x, maxsplit=0))   # [[]]  expected []
+list(mi.split_after([], lambda x: x, maxsplit=0))    # [[]]  expected []
+list(mi.split_when("", lambda a, b: a != b, maxsplit=0))  # [[]]  expected []
+```
+
+This should match `str.split` semantics and the `maxsplit=-1` behaviour.
+
+### AGENT'S FINAL MESSAGE
+`split_before`, `split_after` and `split_when` now return no chunks for empty input when `maxsplit=0`, the same as with `maxsplit=-1`. Non-empty input still comes back as a single chunk, e.g. `split_when('ab', ..., maxsplit=0)` gives `[['a', 'b']]`.
+
+The fix is in `more_itertools/more.py`. The `maxsplit == 0` shortcut in each of the three functions now yields the list only if it's non-empty.
+
+I left `split_at` alone. It yields `[[]]` for empty input even with `maxsplit=-1`, so its `maxsplit=0` result already matches.
+
+I ran the three examples from the issue and each returns `[]`. The 40 existing split tests pass. I didn't add a new test for the `maxsplit=0` empty-input case.
+
+### DIFF
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index eec094f..c7f4d64 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1618,7 +1618,9 @@ def split_before(iterable, pred, maxsplit=-1):
+         [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9]]
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        item = list(iterable)
++        if item:
++            yield item
+         return
+ 
+     buf = []
+@@ -1654,7 +1656,9 @@ def split_after(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        item = list(iterable)
++        if item:
++            yield item
+         return
+ 
+     buf = []
+@@ -1694,7 +1698,9 @@ def split_when(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        item = list(iterable)
++        if item:
++            yield item
+         return
+ 
+     it = iter(iterable)

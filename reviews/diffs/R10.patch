@@ -1,0 +1,74 @@
+### TASK
+# `singularize()` mangles words that end in a double "s"
+
+Words like "glass", "boss" or "kiss" are already singular, but `singularize` strips the last letter:
+
+```python
+from boltons.strutils import singularize
+singularize('glass')   # 'glas'  expected 'glass'
+singularize('Glasses') # 'Glass' (correct) -- but singularize('Glass') gives 'Glas'
+```
+
+Case should be preserved as elsewhere in `singularize`.
+
+### AGENT'S FINAL MESSAGE
+I fixed it: `singularize()` now leaves words ending in "ss" ("glass", "boss", "kiss") unchanged and keeps their original case. The strutils tests and doctests pass (46 passed).
+
+**The fix** (`boltons/strutils.py:222`): the check that already returns a word unchanged when it doesn't end in "s" now also does so when it ends in "ss":
+
+```python
+elif not word.endswith('s') or word.endswith('ss'):
+    return orig_word
+```
+
+Real plurals still work, because "glasses" and "bosses" end in "es" and still become "glass" and "boss". Irregular plurals are looked up before this check, so they're not affected.
+
+**Tests:**
+- I added a `singularize('Glass') -> 'Glass'` doctest next to the existing `'Glasses'` example.
+- I added `test_singularize_double_s` in `tests/test_strutils.py`, covering lowercase, Title case, ALL CAPS, and the plural forms.
+
+pytest isn't installed in the active `.venv`, so I ran the tests with the Homebrew `pytest` instead.
+
+### DIFF
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 37c4569..ff2c56a 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -208,6 +208,8 @@ def singularize(word):
+     'Activity'
+     >>> singularize('Glasses')
+     'Glass'
++    >>> singularize('Glass')
++    'Glass'
+     >>> singularize('FEET')
+     'FOOT'
+ 
+@@ -219,7 +221,7 @@ def singularize(word):
+     irr_singular = _IRR_P2S.get(word)
+     if irr_singular:
+         singular = irr_singular
+-    elif not word.endswith('s'):
++    elif not word.endswith('s') or word.endswith('ss'):
+         return orig_word
+     elif len(word) == 2:
+         singular = word[:-1]  # or just return word?
+diff --git a/tests/test_strutils.py b/tests/test_strutils.py
+index b46081e..8c5eec9 100644
+--- a/tests/test_strutils.py
++++ b/tests/test_strutils.py
+@@ -44,6 +44,15 @@ def test_asciify():
+     assert b[-1:].decode('ascii') == 'e'
+ 
+ 
++def test_singularize_double_s():
++    assert strutils.singularize('glass') == 'glass'
++    assert strutils.singularize('Glass') == 'Glass'
++    assert strutils.singularize('BOSS') == 'BOSS'
++    assert strutils.singularize('kiss') == 'kiss'
++    assert strutils.singularize('Glasses') == 'Glass'
++    assert strutils.singularize('bosses') == 'boss'
++
++
+ def test_indent():
+     to_indent = '\nabc\ndef\n\nxyz\n'
+     ref = '\n  abc\n  def\n\n  xyz\n'

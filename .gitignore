@@ -2,3 +2,4 @@ tasks/*/repo/
 .cache/
 results/logs/
 .scratch/
+runs/*/*/work/

@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-boltons-singularize-ss",
+  "exit_code": 0,
+  "seconds": 14.6,
+  "patch_lines": 34,
+  "finished_utc": "2026-12-05T19:31:07.397562+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 8,
+  "total_cost_usd": 0.00632742,
+  "is_error": false,
+  "duration_ms": 13924
+}

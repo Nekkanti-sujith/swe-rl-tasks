@@ -1,0 +1,32 @@
+### TASK
+# A quoted empty last field is dropped when `trailingDelimiter` is enabled
+
+With `setTrailingDelimiter(true)`, the empty field created by a trailing delimiter is dropped. But a
+quoted empty field (`""`) is a real value and is dropped too:
+
+```java
+CSVFormat format = CSVFormat.DEFAULT.builder().setTrailingDelimiter(true).get();
+CSVParser.parse("a,b,\"\"", format).iterator().next().size();   // 2  expected 3
+```
+
+### AGENT'S FINAL MESSAGE
+I fixed this in `CSVParser.addRecordValue` (`CSVParser.java:583`). I haven't compiled it or run any tests, including your `a,b,""` example.
+
+The parser now skips the last empty value only if the token wasn't quoted. A quoted `""` at the end of a record is kept when `trailingDelimiter` is on, so `a,b,""` should give 3 fields. A bare trailing delimiter (`a,b,`) still gives 2.
+
+I didn't add a test for the quoted case.
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/csv/CSVParser.java b/src/main/java/org/apache/commons/csv/CSVParser.java
+index 83b6017..b6c3ff8 100644
+--- a/src/main/java/org/apache/commons/csv/CSVParser.java
++++ b/src/main/java/org/apache/commons/csv/CSVParser.java
+@@ -580,7 +580,7 @@ public final class CSVParser implements Iterable<CSVRecord>, Closeable {
+ 
+     private void addRecordValue(final boolean lastRecord) {
+         final String input = format.trim(reusableToken.content.toString());
+-        if (lastRecord && input.isEmpty() && format.getTrailingDelimiter()) {
++        if (lastRecord && input.isEmpty() && !reusableToken.isQuoted && format.getTrailingDelimiter()) {
+             return;
+         }
+         recordList.add(handleNull(input));

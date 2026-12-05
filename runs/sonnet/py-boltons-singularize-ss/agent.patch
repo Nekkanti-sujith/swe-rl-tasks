@@ -1,0 +1,13 @@
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 37c4569..dee8115 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -219,7 +219,7 @@ def singularize(word):
+     irr_singular = _IRR_P2S.get(word)
+     if irr_singular:
+         singular = irr_singular
+-    elif not word.endswith('s'):
++    elif not word.endswith('s') or word.endswith('ss'):
+         return orig_word
+     elif len(word) == 2:
+         singular = word[:-1]  # or just return word?

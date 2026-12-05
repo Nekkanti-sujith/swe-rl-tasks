@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "java-collections-bag-retainall",
+  "exit_code": 0,
+  "seconds": 44.6,
+  "patch_lines": 46,
+  "finished_utc": "2026-12-05T19:18:25.695673+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 17,
+  "total_cost_usd": 0.35997039999999997,
+  "is_error": false,
+  "duration_ms": 44085
+}

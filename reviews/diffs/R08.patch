@@ -1,0 +1,51 @@
+### TASK
+# `relativedelta(yearday=366)` resolves to December 30 in leap years
+
+`yearday=n` should land on day n of the year. Day 366 of a leap year lands one day early:
+
+```python
+from datetime import date
+from dateutil.relativedelta import relativedelta
+date(2024, 1, 1) + relativedelta(yearday=366)   # date(2024, 12, 30)  expected date(2024, 12, 31)
+```
+
+### AGENT'S FINAL MESSAGE
+`relativedelta(yearday=366)` now lands on December 31 in leap years. `date(2024, 1, 1) + relativedelta(yearday=366)` gives `date(2024, 12, 31)`, and all 89 tests in `tests/test_relativedelta.py` pass.
+
+**Cause:** for `yearday` above 59, the code sets `leapdays = -1` so that dates after February land one day earlier in leap years. Day 366 resolves to "December 32", which gets clamped to December 31. The `-1` was then applied on top of that, giving December 30.
+
+**Fix:** the `leapdays` adjustment in `src/dateutil/relativedelta.py` now only applies when `59 < yearday < 366`. Day 366 gets no adjustment, so it resolves to December 31 in leap years. Non-leap years still resolve to December 31 as before.
+
+I added `testYearDayLastDayOfLeapYear` to `tests/test_relativedelta.py`. I haven't confirmed it fails without the fix.
+
+I didn't add a `changelog.d/` fragment, because those are named after an issue or PR number and there isn't one yet. I also didn't touch `AUTHORS.md`, since you'd need to tell me how you want your name listed. Nothing is committed.
+
+### DIFF
+diff --git a/src/dateutil/relativedelta.py b/src/dateutil/relativedelta.py
+index ad0dbab..f90bd2f 100644
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -208,7 +208,7 @@ class relativedelta:
+                 yday = nlyearday
+             elif yearday:
+                 yday = yearday
+-                if yearday > 59:
++                if 59 < yearday < 366:
+                     self.leapdays = -1
+             if yday:
+                 ydayidx = [31, 59, 90, 120, 151, 181, 212,
+diff --git a/tests/test_relativedelta.py b/tests/test_relativedelta.py
+index 5ea22e1..ad9ef5d 100644
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -175,6 +175,10 @@ class RelativeDeltaTest(unittest.TestCase):
+         self.assertEqual(self.today+relativedelta(yearday=261),
+                          date(2003, 9, 18))
+ 
++    def testYearDayLastDayOfLeapYear(self):
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=366),
++                         date(2024, 12, 31))
++
+     def testYearDayBug(self):
+         # Tests a problem reported by Adam Ryan.
+         self.assertEqual(date(2010, 1, 1)+relativedelta(yearday=15),

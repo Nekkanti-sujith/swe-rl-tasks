@@ -1,0 +1,29 @@
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 9763fc0..d98f3d1 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -562,7 +562,7 @@ def bytes2human(nbytes, ndigits=0):
+     """
+     abs_bytes = abs(nbytes)
+     for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:
+-        if abs_bytes <= next_size:
++        if abs_bytes < next_size:
+             break
+     hnbytes = float(nbytes) / size
+     return '{hnbytes:.{ndigits}f}{symbol}'.format(hnbytes=hnbytes,
+diff --git a/tests/test_strutils.py b/tests/test_strutils.py
+index 1ffa916..39551c6 100644
+--- a/tests/test_strutils.py
++++ b/tests/test_strutils.py
+@@ -252,3 +252,11 @@ def test_roundzip():
+     assert strutils.gunzip_bytes(strutils.gzip_bytes(aaa)) == aaa
+ 
+     assert strutils.gunzip_bytes(strutils.gzip_bytes(b'')) == b''
++
++
++def test_bytes2human_rollover():
++    assert strutils.bytes2human(1023) == '1023B'
++    assert strutils.bytes2human(1024) == '1K'
++    assert strutils.bytes2human(1024 ** 2 - 1) == '1024K'
++    assert strutils.bytes2human(1024 ** 2) == '1M'
++    assert strutils.bytes2human(-1024) == '-1K'

@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-boltons-bytes2human-1024",
+  "exit_code": 0,
+  "seconds": 10.8,
+  "patch_lines": 13,
+  "finished_utc": "2026-12-05T19:22:35.807412+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 5,
+  "total_cost_usd": 0.0720622,
+  "is_error": false,
+  "duration_ms": 10137
+}

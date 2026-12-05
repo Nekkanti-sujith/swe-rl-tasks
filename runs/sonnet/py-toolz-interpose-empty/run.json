@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-toolz-interpose-empty",
+  "exit_code": 0,
+  "seconds": 11.5,
+  "patch_lines": 14,
+  "finished_utc": "2026-12-05T19:02:46.936220+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 5,
+  "total_cost_usd": 0.10725789999999999,
+  "is_error": false,
+  "duration_ms": 8151
+}

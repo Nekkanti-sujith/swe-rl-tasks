@@ -1,0 +1,4 @@
+model,runs,passed,pass_rate,looks_fixed_but_wrong,errors
+haiku,20,2,0.10,0,0
+opus,20,0,0.00,0,0
+sonnet,20,18,0.90,0,0

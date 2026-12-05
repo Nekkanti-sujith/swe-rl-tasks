@@ -1,0 +1,40 @@
+diff --git a/tabulate/__init__.py b/tabulate/__init__.py
+index b9f9f56..ef33899 100644
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -2739,6 +2739,13 @@ class _CustomTextWrap(textwrap.TextWrapper):
+             stripped_chunk = _strip_ansi(chunk)
+             while i <= len(stripped_chunk) and self._len(stripped_chunk[:i]) <= space_left:
+                 i = i + 1
++            # Not even one (possibly wide) character fits in the space left. If the
++            # line already has content, leave the chunk for the next line. Otherwise
++            # take a single character anyway so that wrapping always makes progress.
++            if i == 1:
++                if cur_line:
++                    return
++                i = 2
+             # Consider escape codes when breaking words up
+             total_escape_len = 0
+             last_group = 0
+diff --git a/test/test_textwrapper.py b/test/test_textwrapper.py
+index 6f77cb7..98d1e2a 100644
+--- a/test/test_textwrapper.py
++++ b/test/test_textwrapper.py
+@@ -77,6 +77,17 @@ def test_wrap_wide_char_longword():
+     assert_equal(expected, result)
+ 
+ 
++def test_wrap_wide_char_width_smaller_than_char():
++    """TextWrapper: wide chars wider than the requested width still wrap without hanging"""
++    try:
++        import wcwidth  # noqa: F401
++    except ImportError:
++        skip("test_wrap_wide_char_width_smaller_than_char is skipped")
++
++    assert_equal(["한", "글"], CTW(width=1).wrap("한글"))
++    assert_equal(["a", "한", "b"], CTW(width=1).wrap("a한b"))
++
++
+ def test_wrap_mixed_string():
+     """TextWrapper: wrapping string with mix of wide and non-wide chars"""
+     try:

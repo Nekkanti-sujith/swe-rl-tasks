@@ -1,0 +1,94 @@
+### TASK
+# `split_before` / `split_after` / `split_when` yield `[[]]` for empty input when `maxsplit=0`
+
+With `maxsplit=-1` an empty input produces no chunks, but with `maxsplit=0` it produces one empty chunk:
+
+```python
+list(mi.split_before([], lambda x: x, maxsplit=0))   # [[]]  expected []
+list(mi.split_after([], lambda x: x, maxsplit=0))    # [[]]  expected []
+list(mi.split_when("", lambda a, b: a != b, maxsplit=0))  # [[]]  expected []
+```
+
+This should match `str.split` semantics and the `maxsplit=-1` behaviour.
+
+### AGENT'S FINAL MESSAGE
+`split_before`, `split_after` and `split_when` now return `[]` for empty input with `maxsplit=0`, matching `maxsplit=-1`.
+
+The `maxsplit == 0` branch in each function yielded `list(iterable)` unconditionally, so an empty input produced one empty chunk. Each branch now yields only when the list is non-empty. The fix is in `more_itertools/more.py`.
+
+I left `split_at` unchanged. It already returns `[[]]` for empty input at `maxsplit=-1`, so changing it would make it inconsistent with its own default. The issue didn't name it.
+
+I added an `empty_maxsplit_zero` regression test to each of `SplitBeforeTest`, `SplitAfterTest` and `SplitWhenTests` in `tests/test_more.py`. The three new tests pass, and the full suite passes (742 passed, 21049 subtests). I did not commit anything.
+
+### DIFF
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index eec094f..9af3065 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1618,7 +1618,9 @@ def split_before(iterable, pred, maxsplit=-1):
+         [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9]]
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     buf = []
+@@ -1654,7 +1656,9 @@ def split_after(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     buf = []
+@@ -1694,7 +1698,9 @@ def split_when(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     it = iter(iterable)
+diff --git a/tests/test_more.py b/tests/test_more.py
+index dc7bf7b..890286a 100644
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -1530,6 +1530,9 @@ class SplitAtTests(TestCase):
+ class SplitBeforeTest(TestCase):
+     """Tests for ``split_before()``"""
+ 
++    def test_empty_maxsplit_zero(self):
++        self.assertEqual(list(mi.split_before([], lambda x: x, maxsplit=0)), [])
++
+     def test_starts_with_sep(self):
+         actual = list(mi.split_before('xooxoo', lambda c: c == 'x'))
+         expected = [['x', 'o', 'o'], ['x', 'o', 'o']]
+@@ -1588,6 +1591,9 @@ class SplitBeforeTest(TestCase):
+ class SplitAfterTest(TestCase):
+     """Tests for ``split_after()``"""
+ 
++    def test_empty_maxsplit_zero(self):
++        self.assertEqual(list(mi.split_after([], lambda x: x, maxsplit=0)), [])
++
+     def test_starts_with_sep(self):
+         actual = list(mi.split_after('xooxoo', lambda c: c == 'x'))
+         expected = [['x'], ['o', 'o', 'x'], ['o', 'o']]
+@@ -1645,6 +1651,9 @@ class SplitAfterTest(TestCase):
+ class SplitWhenTests(TestCase):
+     """Tests for ``split_when()``"""
+ 
++    def test_empty_maxsplit_zero(self):
++        self.assertEqual(list(mi.split_when('', lambda a, b: a != b, maxsplit=0)), [])
++
+     @staticmethod
+     def _split_when_before(iterable, pred):
+         return mi.split_when(iterable, lambda _, c: pred(c))

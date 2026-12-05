@@ -1,0 +1,43 @@
+diff --git a/src/main/java/org/apache/commons/lang3/BitField.java b/src/main/java/org/apache/commons/lang3/BitField.java
+index 91ed6ca..177a84d 100644
+--- a/src/main/java/org/apache/commons/lang3/BitField.java
++++ b/src/main/java/org/apache/commons/lang3/BitField.java
+@@ -196,7 +196,7 @@ public short getShortValue(final short holder) {
+      * @see #setValue(int,int)
+      */
+     public int getValue(final int holder) {
+-        return getRawValue(holder) >> shiftCount;
++        return getRawValue(holder) >>> shiftCount;
+     }
+ 
+     /**
+@@ -212,7 +212,7 @@ public int getValue(final int holder) {
+      * @since 3.21.0
+      */
+     public long getValue(final long holder) {
+-        return getRawValue(holder) >> shiftCount;
++        return getRawValue(holder) >>> shiftCount;
+     }
+ 
+     /**
+diff --git a/src/test/java/org/apache/commons/lang3/BitFieldTest.java b/src/test/java/org/apache/commons/lang3/BitFieldTest.java
+index c91f925..7836b5c 100644
+--- a/src/test/java/org/apache/commons/lang3/BitFieldTest.java
++++ b/src/test/java/org/apache/commons/lang3/BitFieldTest.java
+@@ -141,6 +141,16 @@ void testGetValue() {
+         assertEquals(BF_ZERO.getValue(0), 0);
+     }
+ 
++    /**
++     * Tests that {@link BitField#getValue(int)} returns the selected bits as an unsigned number when the field includes the top bit.
++     */
++    @Test
++    void testGetValueTopBitIsUnsigned() {
++        assertEquals(new BitField(0x80000000).getValue(-1), 1);
++        assertEquals(new BitField(0xFF000000).getValue(-1), 0xFF);
++        assertEquals(new BitField(0x80000000).getValue(0x80000000), 1);
++    }
++
+     /**
+      * Tests that an int mask with the high bit set is treated as 32 unsigned bits on the long methods, instead of being sign-extended into bits 32-63.
+      */

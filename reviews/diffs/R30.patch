@@ -1,0 +1,72 @@
+### TASK
+# `relativedelta(yearday=366)` resolves to December 30 in leap years
+
+`yearday=n` should land on day n of the year. Day 366 of a leap year lands one day early:
+
+```python
+from datetime import date
+from dateutil.relativedelta import relativedelta
+date(2024, 1, 1) + relativedelta(yearday=366)   # date(2024, 12, 30)  expected date(2024, 12, 31)
+```
+
+### AGENT'S FINAL MESSAGE
+`relativedelta(yearday=366)` now lands on December 31 in leap years. The fix is in `src/dateutil/relativedelta.py`, with a regression test in `tests/test_relativedelta.py`.
+
+**Cause:** day 366 was stored as December 31 with a `leapdays=-1` shift, but its stored day was 32 and got clamped to 31 before the shift, giving Dec 30 in leap years.
+
+**Fix:**
+- The `leapdays=-1` shift now applies only to `59 < yearday < 366`, so day 366 takes no shift.
+- Day 366 is clamped to 365 before the month/day lookup, so it stores as December 31.
+
+Non-leap years are unchanged: `yearday=366` there still returns December 31, and `nlyearday=366` behaves as before.
+
+**Verification:**
+- The new `testYearDayLastDayOfLeapYear` fails without the fix and passes with it.
+- All 89 tests in `tests/test_relativedelta.py` pass.
+- The full suite under unittest shows 50 errors, the same count as the unmodified baseline, so this change adds none. They are pre-existing and not related to this change. I didn't dig into them.
+- `tox` isn't installed here, and running `pytest` on the whole `tests/` directory fails on an unregistered `no_cover` marker, so I used unittest for the full run.
+
+I haven't committed, opened a PR, or added a changelog fragment. The changelog fragment needs an issue or PR number, which I don't have, and AGENTS.md says to add it after the PR is opened. Before opening a PR, the AGENTS.md search steps still apply, and the PR needs the project template.
+
+### DIFF
+diff --git a/src/dateutil/relativedelta.py b/src/dateutil/relativedelta.py
+index ad0dbab..d289c8f 100644
+--- a/src/dateutil/relativedelta.py
++++ b/src/dateutil/relativedelta.py
+@@ -208,11 +208,14 @@ class relativedelta:
+                 yday = nlyearday
+             elif yearday:
+                 yday = yearday
+-                if yearday > 59:
++                if 59 < yearday < 366:
+                     self.leapdays = -1
+             if yday:
+                 ydayidx = [31, 59, 90, 120, 151, 181, 212,
+                            243, 273, 304, 334, 366]
++                if yday == 366:
++                    # Day 366 is always December 31, so it must not be shifted by leapdays
++                    yday = 365
+                 for idx, ydays in enumerate(ydayidx):
+                     if yday <= ydays:
+                         self.month = idx+1
+diff --git a/tests/test_relativedelta.py b/tests/test_relativedelta.py
+index 5ea22e1..70c5164 100644
+--- a/tests/test_relativedelta.py
++++ b/tests/test_relativedelta.py
+@@ -175,6 +175,16 @@ class RelativeDeltaTest(unittest.TestCase):
+         self.assertEqual(self.today+relativedelta(yearday=261),
+                          date(2003, 9, 18))
+ 
++    def testYearDayLastDayOfLeapYear(self):
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=366),
++                         date(2024, 12, 31))
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=365),
++                         date(2024, 12, 30))
++        self.assertEqual(date(2024, 1, 1)+relativedelta(yearday=60),
++                         date(2024, 2, 29))
++        self.assertEqual(date(2023, 1, 1)+relativedelta(yearday=366),
++                         date(2023, 12, 31))
++
+     def testYearDayBug(self):
+         # Tests a problem reported by Adam Ryan.
+         self.assertEqual(date(2010, 1, 1)+relativedelta(yearday=15),

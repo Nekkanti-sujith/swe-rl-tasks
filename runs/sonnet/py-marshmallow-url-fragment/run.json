@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-marshmallow-url-fragment",
+  "exit_code": 0,
+  "seconds": 16.2,
+  "patch_lines": 13,
+  "finished_utc": "2026-12-05T19:25:06.957391+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 8,
+  "total_cost_usd": 0.08844890000000001,
+  "is_error": false,
+  "duration_ms": 15759
+}

@@ -1,0 +1,66 @@
+### TASK
+# `StringUtils.splitByWholeSeparator` returns a trailing empty token
+
+Leading and adjacent separators produce no empty tokens, but a trailing separator does:
+
+```java
+StringUtils.splitByWholeSeparator("a:b:", ":")   // ["a", "b", ""]  expected ["a", "b"]
+```
+
+`splitByWholeSeparatorPreserveAllTokens` should keep preserving all tokens.
+
+### AGENT'S FINAL MESSAGE
+`splitByWholeSeparator("a:b:", ":")` should now return `["a", "b"]`, and the preserve-all-tokens version still returns `["a", "b", ""]`. I couldn't compile or run anything to confirm this: Maven isn't installed and there's no working JDK here (`java` is only the macOS placeholder), so it's checked by reading the code only.
+
+**Cause:** in `splitByWholeSeparatorWorker` (`StringUtils.java:7448`), once no more separators were found, the code always added the rest of the string as a final token. After a trailing separator the rest is empty, so it added `""` even in the mode that drops empty tokens.
+
+**Fix:** the final piece is now added only if it isn't empty, or if the caller asked to preserve all tokens. `splitByWholeSeparatorPreserveAllTokens` behaves exactly as before. The fix also covers:
+- `"a:b::"` now gives `["a", "b"]` (before: `["a", "b", ""]`)
+- `":"` and `"::"` now give `[]` (before: `[""]`)
+- the versions that take a `max` count
+- separators longer than one character
+
+**Tests:** I added assertions to `testSplitByWholeString_StringStringBoolean` in `StringUtilsTest.java` for the cases above, plus two that confirm the preserve-all-tokens method still keeps trailing empty tokens. To run them:
+
+```
+mvn test -Dtest=StringUtilsTest
+```
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index db9b225..2418c6e 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -7447,7 +7447,10 @@ private static String[] splitByWholeSeparatorWorker(final String str, final Stri
+                 }
+             } else {
+                 // String.substring( beg ) goes from 'beg' to the end of the String.
+-                substrings.add(str.substring(beg));
++                // A trailing separator only yields an empty token when preserving all tokens.
++                if (preserveAllTokens || beg < len) {
++                    substrings.add(str.substring(beg));
++                }
+                 end = len;
+             }
+         }
+diff --git a/src/test/java/org/apache/commons/lang3/StringUtilsTest.java b/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+index df33386..c8c9491 100644
+--- a/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
++++ b/src/test/java/org/apache/commons/lang3/StringUtilsTest.java
+@@ -2436,6 +2436,16 @@ void testSplitByWholeString_StringStringBoolean() {
+         for (int i = 0; i < splitWithMultipleSeparatorExpectedResults.length; i++) {
+             assertEquals(splitWithMultipleSeparatorExpectedResults[i], splitWithMultipleSeparator[i]);
+         }
++
++        assertArrayEquals(new String[] {"a", "b"}, StringUtils.splitByWholeSeparator("a:b:", ":"));
++        assertArrayEquals(new String[] {"a", "b"}, StringUtils.splitByWholeSeparator("a:b::", ":"));
++        assertArrayEquals(new String[] {"a", "b"}, StringUtils.splitByWholeSeparator(":a::b:", ":"));
++        assertArrayEquals(new String[] {"a", "b"}, StringUtils.splitByWholeSeparator("a<>b<>", "<>"));
++        assertArrayEquals(new String[] {"a", "b"}, StringUtils.splitByWholeSeparator("a:b:", ":", 5));
++        assertEquals(0, StringUtils.splitByWholeSeparator(":", ":").length);
++        assertEquals(0, StringUtils.splitByWholeSeparator("::", ":").length);
++        assertArrayEquals(new String[] {"a", "b", ""}, StringUtils.splitByWholeSeparatorPreserveAllTokens("a:b:", ":"));
++        assertArrayEquals(new String[] {"a", "b", "", ""}, StringUtils.splitByWholeSeparatorPreserveAllTokens("a:b::", ":"));
+     }
+ 
+     @Test

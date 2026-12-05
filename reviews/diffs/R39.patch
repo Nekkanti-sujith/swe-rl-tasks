@@ -1,0 +1,47 @@
+### TASK
+# `Cache.__setitem__` evicts other items when growing an existing key, even though it fits
+
+When an existing key is assigned a larger value, the cache reserves the *full* new size instead of only
+the difference, so it evicts entries unnecessarily:
+
+```python
+cache = cachetools.Cache(maxsize=10, getsizeof=lambda x: x)
+cache[3] = 3
+cache[4] = 4
+cache[4] = 7      # total is now 3 + 7 = 10 <= maxsize
+3 in cache        # False -- expected True, nothing needed to be evicted
+```
+
+### AGENT'S FINAL MESSAGE
+Growing an existing key now only reserves the size difference, so your example keeps `3` in the cache. All 291 tests pass, and I ran your snippet and it prints `True`.
+
+The change is in `Cache.__setitem__` in `src/cachetools/__init__.py`. It computes how much the cache grows (the new size minus the old size if the key exists) and evicts only while that growth would go over `maxsize`.
+
+`popitem()` can evict the key being assigned, so the growth is recalculated after each eviction. My first version skipped that and failed the existing `test_getsizeof_*` tests. I didn't add a test for your example.
+
+Plain `pytest` can't import the package here, so I ran the tests with `PYTHONPATH=src`.
+
+### DIFF
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 2031731..0c02bac 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -79,13 +79,11 @@ class Cache(collections.abc.MutableMapping):
+             raise ValueError("value size must be non-negative")
+         if size > maxsize:
+             raise ValueError("value too large")
+-        if key not in self.__data or self.__size[key] < size:
+-            while self.__currsize + size > maxsize:
+-                self.popitem()
+-        if key in self.__data:
+-            diffsize = size - self.__size[key]
+-        else:
+-            diffsize = size
++        diffsize = size - self.__size[key] if key in self.__data else size
++        while self.__currsize + diffsize > maxsize:
++            self.popitem()
++            # popitem() may have evicted the key itself
++            diffsize = size - self.__size[key] if key in self.__data else size
+         self.__data[key] = value
+         self.__size[key] = size
+         self.__currsize += diffsize

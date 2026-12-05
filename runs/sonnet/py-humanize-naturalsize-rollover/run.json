@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-humanize-naturalsize-rollover",
+  "exit_code": 0,
+  "seconds": 16.5,
+  "patch_lines": 22,
+  "finished_utc": "2026-12-05T19:22:24.870057+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 7,
+  "total_cost_usd": 0.09286479999999998,
+  "is_error": false,
+  "duration_ms": 16031
+}

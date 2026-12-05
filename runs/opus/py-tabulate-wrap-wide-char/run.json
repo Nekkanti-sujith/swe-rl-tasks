@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-tabulate-wrap-wide-char",
+  "exit_code": 0,
+  "seconds": 63.4,
+  "patch_lines": 42,
+  "finished_utc": "2026-12-05T19:15:30.833542+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 13,
+  "total_cost_usd": 0.35901739999999993,
+  "is_error": false,
+  "duration_ms": 62975
+}

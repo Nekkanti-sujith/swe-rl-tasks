@@ -1,0 +1,28 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 2031731..a846f84 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -79,13 +79,16 @@ class Cache(collections.abc.MutableMapping):
+             raise ValueError("value size must be non-negative")
+         if size > maxsize:
+             raise ValueError("value too large")
+-        if key not in self.__data or self.__size[key] < size:
+-            while self.__currsize + size > maxsize:
+-                self.popitem()
+-        if key in self.__data:
+-            diffsize = size - self.__size[key]
+-        else:
+-            diffsize = size
++        while True:
++            # only the size difference needs to fit, and it must be
++            # recomputed in case popitem() evicted the key being replaced
++            if key in self.__data:
++                diffsize = size - self.__size[key]
++            else:
++                diffsize = size
++            if self.__currsize + diffsize <= maxsize:
++                break
++            self.popitem()
+         self.__data[key] = value
+         self.__size[key] = size
+         self.__currsize += diffsize

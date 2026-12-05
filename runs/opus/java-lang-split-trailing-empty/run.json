@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "java-lang-split-trailing-empty",
+  "exit_code": 0,
+  "seconds": 40.6,
+  "patch_lines": 37,
+  "finished_utc": "2026-12-05T19:16:12.007267+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 12,
+  "total_cost_usd": 0.28431419999999996,
+  "is_error": false,
+  "duration_ms": 40151
+}

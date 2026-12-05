@@ -1,0 +1,45 @@
+diff --git a/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java b/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+index bafd162..dd47f7f 100644
+--- a/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
++++ b/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+@@ -495,11 +495,7 @@ public abstract class AbstractMapBag<E> implements Bag<E> {
+         for (final E current : uniqueSet()) {
+             final int myCount = getCount(current);
+             final int otherCount = other.getCount(current);
+-            if (1 <= otherCount && otherCount <= myCount) {
+-                excess.add(current, myCount - otherCount);
+-            } else {
+-                excess.add(current, myCount);
+-            }
++            excess.add(current, Math.max(0, myCount - otherCount));
+         }
+         if (!excess.isEmpty()) {
+             result = removeAll(excess);
+diff --git a/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java b/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
+index eea9333..0bd4dd2 100644
+--- a/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
++++ b/src/test/java/org/apache/commons/collections4/bag/AbstractBagTest.java
+@@ -603,6 +603,23 @@ public abstract class AbstractBagTest<T> extends AbstractCollectionTest<T> {
+         assertEquals(2, bag.size(), "Should have 2 total items");
+     }
+ 
++    @Test
++    @SuppressWarnings("unchecked")
++    void testBagRetainAllRespectsCardinality() {
++        if (!isAddSupported()) {
++            return;
++        }
++
++        final Bag<T> bag = makeObject();
++        bag.add((T) "A", 2);
++        final List<String> retains = new ArrayList<>();
++        for (int i = 0; i < 5; i++) {
++            retains.add("A");
++        }
++        bag.retainAll(retains);
++        assertEquals(2, bag.getCount("A"), "Should keep min(our count, their count)");
++    }
++
+     @Test
+     @SuppressWarnings("unchecked")
+     void testBagSize() {

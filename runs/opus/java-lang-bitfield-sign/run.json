@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "java-lang-bitfield-sign",
+  "exit_code": 0,
+  "seconds": 28.6,
+  "patch_lines": 47,
+  "finished_utc": "2026-12-05T19:17:40.394081+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 10,
+  "total_cost_usd": 0.2507476,
+  "is_error": false,
+  "duration_ms": 28184
+}

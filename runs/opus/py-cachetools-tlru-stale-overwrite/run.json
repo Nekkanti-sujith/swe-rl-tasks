@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-cachetools-tlru-stale-overwrite",
+  "exit_code": 0,
+  "seconds": 37.3,
+  "patch_lines": 55,
+  "finished_utc": "2026-12-05T19:11:11.212931+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 10,
+  "total_cost_usd": 0.27944699999999995,
+  "is_error": false,
+  "duration_ms": 36788
+}

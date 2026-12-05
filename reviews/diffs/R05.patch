@@ -1,0 +1,57 @@
+### TASK
+# `singularize()` mangles words that end in a double "s"
+
+Words like "glass", "boss" or "kiss" are already singular, but `singularize` strips the last letter:
+
+```python
+from boltons.strutils import singularize
+singularize('glass')   # 'glas'  expected 'glass'
+singularize('Glasses') # 'Glass' (correct) -- but singularize('Glass') gives 'Glas'
+```
+
+Case should be preserved as elsewhere in `singularize`.
+
+### AGENT'S FINAL MESSAGE
+`singularize` now leaves words ending in "ss" unchanged, so `glass`, `Glass`, `boss` and `kiss` come back as themselves. Plurals still work: `Glasses` gives `Glass` and `masses` gives `mass`.
+
+The cause was the fallback branch in `boltons/strutils.py`: any word ending in `s` that wasn't caught earlier had its last letter stripped. I changed the "doesn't end in s" check to also return early for words ending in `ss`, and added a comment explaining it. Case is preserved because the early return hands back the original word.
+
+I also added `test_singularize_double_s` to `tests/test_strutils.py`, covering the singular `ss` words in lower, title and upper case plus two plurals. The strutils tests pass (18), and the module's doctests pass (75). I did not run the full test suite.
+
+I did not commit anything.
+
+### DIFF
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 37c4569..c8d1671 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -219,7 +219,8 @@ def singularize(word):
+     irr_singular = _IRR_P2S.get(word)
+     if irr_singular:
+         singular = irr_singular
+-    elif not word.endswith('s'):
++    elif not word.endswith('s') or word.endswith('ss'):
++        # words like 'glass' or 'boss' are already singular
+         return orig_word
+     elif len(word) == 2:
+         singular = word[:-1]  # or just return word?
+diff --git a/tests/test_strutils.py b/tests/test_strutils.py
+index b46081e..ebb5191 100644
+--- a/tests/test_strutils.py
++++ b/tests/test_strutils.py
+@@ -274,3 +274,15 @@ def test_bytes2human():
+     assert b2h(-(1024 ** 2)) == '-1M'
+     # ndigits controls the fractional part.
+     assert b2h(1024, 2) == '1.00K'
++
++
++def test_singularize_double_s():
++    # Words ending in "ss" are already singular and must not be truncated.
++    assert strutils.singularize('glass') == 'glass'
++    assert strutils.singularize('Glass') == 'Glass'
++    assert strutils.singularize('GLASS') == 'GLASS'
++    assert strutils.singularize('boss') == 'boss'
++    assert strutils.singularize('kiss') == 'kiss'
++    # Plurals still singularize correctly.
++    assert strutils.singularize('Glasses') == 'Glass'
++    assert strutils.singularize('masses') == 'mass'

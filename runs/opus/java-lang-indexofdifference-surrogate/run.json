@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "java-lang-indexofdifference-surrogate",
+  "exit_code": 0,
+  "seconds": 58.3,
+  "patch_lines": 95,
+  "finished_utc": "2026-12-05T19:17:11.094274+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 17,
+  "total_cost_usd": 0.3982714,
+  "is_error": false,
+  "duration_ms": 57795
+}

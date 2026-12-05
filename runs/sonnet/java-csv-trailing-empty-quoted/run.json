@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "java-csv-trailing-empty-quoted",
+  "exit_code": 0,
+  "seconds": 9.9,
+  "patch_lines": 13,
+  "finished_utc": "2026-12-05T19:26:21.501692+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 5,
+  "total_cost_usd": 0.073921,
+  "is_error": false,
+  "duration_ms": 8664
+}

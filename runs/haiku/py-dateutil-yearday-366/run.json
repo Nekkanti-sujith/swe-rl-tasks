@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-dateutil-yearday-366",
+  "exit_code": 0,
+  "seconds": 59.4,
+  "patch_lines": 41,
+  "finished_utc": "2026-12-05T19:32:56.100039+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 13,
+  "total_cost_usd": 0.0160179,
+  "is_error": false,
+  "duration_ms": 58815
+}

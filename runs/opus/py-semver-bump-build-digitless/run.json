@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-semver-bump-build-digitless",
+  "exit_code": 0,
+  "seconds": 48.9,
+  "patch_lines": 86,
+  "finished_utc": "2026-12-05T19:12:57.588031+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 19,
+  "total_cost_usd": 0.4107005999999999,
+  "is_error": false,
+  "duration_ms": 48491
+}

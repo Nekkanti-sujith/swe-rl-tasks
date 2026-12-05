@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-pyparsing-datetime-fraction",
+  "exit_code": 0,
+  "seconds": 48.8,
+  "patch_lines": 21,
+  "finished_utc": "2026-12-05T19:24:50.566870+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 10,
+  "total_cost_usd": 0.09757999999999999,
+  "is_error": false,
+  "duration_ms": 48386
+}

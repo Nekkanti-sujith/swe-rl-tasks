@@ -1,0 +1,47 @@
+diff --git a/pyparsing/common.py b/pyparsing/common.py
+index 56924bf..5cab54e 100644
+--- a/pyparsing/common.py
++++ b/pyparsing/common.py
+@@ -423,11 +423,13 @@ class pyparsing_common:
+         day = int(t.day or 1)
+         hour = int(t.hour or 0)
+         minute = int(t.minute or 0)
+-        second = float(t.second or 0)
++        second_str, _, fraction = (t.second or "0").partition(".")
++        second = int(second_str)
++        # convert fractional seconds to microseconds, truncating any digits
++        # beyond microsecond precision
++        microsecond = int(fraction[:6].ljust(6, "0"))
+         try:
+-            return datetime(
+-                year, month, day, hour, minute, int(second), int((second % 1) * 1000)
+-            )
++            return datetime(year, month, day, hour, minute, second, microsecond)
+         except ValueError as ve:
+             raise ParseException(t, l, f"Invalid date/time: {ve}").with_traceback(
+                 ve.__traceback__
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+index 91d89d2..4b227cc 100644
+--- a/tests/test_unit.py
++++ b/tests/test_unit.py
+@@ -7518,6 +7518,20 @@ class Test02_WithoutPackrat(ppt.TestParseResultsAsserts, TestCase):
+                 with self.assertRaises(pp.ParseException):
+                     datetime_expr.parse_string(dt, parse_all=True)
+ 
++        fractional_second_tests = [
++            ("2023-01-01T12:00:30", 0),
++            ("2023-01-01T12:00:30.", 0),
++            ("2023-01-01T12:00:30.45", 450000),
++            ("2023-01-01T12:00:30.123", 123000),
++            ("2023-01-01T12:00:30.999999", 999999),
++            ("2023-01-01T12:00:30.1234567", 123456),
++        ]
++        for dt, expected_microsecond in fractional_second_tests:
++            with self.subTest(datetime=dt):
++                result = datetime_expr.parse_string(dt, parse_all=True)[0]
++                self.assertEqual(30, result.second)
++                self.assertEqual(expected_microsecond, result.microsecond)
++
+     def testCommonUrl(self):
+         url_good_tests = """\
+             http://foo.com/blah_blah

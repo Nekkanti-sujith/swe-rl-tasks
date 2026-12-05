@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-toolz-interpose-empty",
+  "exit_code": 0,
+  "seconds": 15.4,
+  "patch_lines": 27,
+  "finished_utc": "2026-12-05T19:13:13.153479+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 7,
+  "total_cost_usd": 0.1609342,
+  "is_error": false,
+  "duration_ms": 14943
+}

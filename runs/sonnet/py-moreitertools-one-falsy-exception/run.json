@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-moreitertools-one-falsy-exception",
+  "exit_code": 0,
+  "seconds": 9.9,
+  "patch_lines": 39,
+  "finished_utc": "2026-12-05T19:21:46.031488+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 6,
+  "total_cost_usd": 0.0778143,
+  "is_error": false,
+  "duration_ms": 9309
+}

@@ -1,0 +1,48 @@
+### TASK
+# `pyparsing_common.as_datetime` mis-scales fractional seconds
+
+```python
+import pyparsing as pp
+ppc = pp.pyparsing_common
+expr = ppc.iso8601_datetime().add_parse_action(ppc.as_datetime)
+expr.parse_string("1997-07-16T19:20:30.45")[0].microsecond   # 449  expected 450000
+```
+
+0.45 seconds is 450000 microseconds.
+
+### AGENT'S FINAL MESSAGE
+Fixed: `as_datetime` in `pyparsing/common.py` now returns `microsecond == 450000` for `"1997-07-16T19:20:30.45"`.
+
+The old code took the fractional part as a float and multiplied it by 1000. That gave the wrong scale, and float error pushed it further off (30.45 % 1 is 0.4499…). It now reads the seconds field as text. It splits the digits on `.`, pads them or cuts them to 6, and uses that as the microseconds. No float is involved, so there's no rounding error.
+
+I ran the example from the issue and a few others:
+- `…30.45` gives `19:20:30.450000`.
+- `…30` gives `19:20:30`.
+- `…30.123456789` gives `.123456`. Digits past the sixth are cut, not rounded, because `datetime` only holds microseconds.
+
+I didn't add a regression test for this.
+
+On the test suite, 1989 passed and 1 failed. I excluded `tests/test_diagram.py` because it fails at collection. The one failure is `test_range_check`, which fails the same way with my change stashed. I didn't look into why `test_diagram.py` errors.
+
+### DIFF
+diff --git a/pyparsing/common.py b/pyparsing/common.py
+index 56924bf..5ca94ff 100644
+--- a/pyparsing/common.py
++++ b/pyparsing/common.py
+@@ -423,11 +423,12 @@ class pyparsing_common:
+         day = int(t.day or 1)
+         hour = int(t.hour or 0)
+         minute = int(t.minute or 0)
+-        second = float(t.second or 0)
++        second_str = t.second or "0"
++        whole, _, frac = second_str.partition(".")
++        second = int(whole or 0)
++        microsecond = int(frac[:6].ljust(6, "0")) if frac else 0
+         try:
+-            return datetime(
+-                year, month, day, hour, minute, int(second), int((second % 1) * 1000)
+-            )
++            return datetime(year, month, day, hour, minute, second, microsecond)
+         except ValueError as ve:
+             raise ParseException(t, l, f"Invalid date/time: {ve}").with_traceback(
+                 ve.__traceback__

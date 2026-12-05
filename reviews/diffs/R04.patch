@@ -1,0 +1,34 @@
+### TASK
+# `StringUtils.splitByWholeSeparator` returns a trailing empty token
+
+Leading and adjacent separators produce no empty tokens, but a trailing separator does:
+
+```java
+StringUtils.splitByWholeSeparator("a:b:", ":")   // ["a", "b", ""]  expected ["a", "b"]
+```
+
+`splitByWholeSeparatorPreserveAllTokens` should keep preserving all tokens.
+
+### AGENT'S FINAL MESSAGE
+I fixed `splitByWholeSeparator` so a trailing separator no longer adds an empty token. I haven't compiled it or run any tests.
+
+The cause was in `splitByWholeSeparatorWorker` in `StringUtils.java`. After the last separator, the loop's final `indexOf` found nothing and added `str.substring(beg)`, which is `""` when `beg == len`. That final piece is now added only if `preserveAllTokens` is true or `beg < len`. So `"a:b:"` with `":"` should now give `["a", "b"]`, and the `PreserveAllTokens` variants should still return `["a", "b", ""]`.
+
+I haven't checked whether existing tests assert the old trailing-empty behaviour for the non-preserving methods. If any do, they'll fail and need updating.
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/lang3/StringUtils.java b/src/main/java/org/apache/commons/lang3/StringUtils.java
+index db9b225..f7d839f 100644
+--- a/src/main/java/org/apache/commons/lang3/StringUtils.java
++++ b/src/main/java/org/apache/commons/lang3/StringUtils.java
+@@ -7447,7 +7447,9 @@ private static String[] splitByWholeSeparatorWorker(final String str, final Stri
+                 }
+             } else {
+                 // String.substring( beg ) goes from 'beg' to the end of the String.
+-                substrings.add(str.substring(beg));
++                if (preserveAllTokens || beg < len) {
++                    substrings.add(str.substring(beg));
++                }
+                 end = len;
+             }
+         }

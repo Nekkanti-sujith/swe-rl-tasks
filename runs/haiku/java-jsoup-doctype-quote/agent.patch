@@ -1,0 +1,53 @@
+diff --git a/src/main/java/org/jsoup/nodes/DocumentType.java b/src/main/java/org/jsoup/nodes/DocumentType.java
+index 1914804..81384fc 100644
+--- a/src/main/java/org/jsoup/nodes/DocumentType.java
++++ b/src/main/java/org/jsoup/nodes/DocumentType.java
+@@ -99,15 +99,24 @@ public class DocumentType extends LeafNode {
+         if (has(PubSysKey))
+             accum.append(" ").append(attr(PubSysKey));
+         if (has(PublicId))
+-            accum.append(" \"").append(attr(PublicId)).append('"');
++            appendQuoted(accum, attr(PublicId));
+         if (has(SystemId))
+-            accum.append(" \"").append(attr(SystemId)).append('"');
++            appendQuoted(accum, attr(SystemId));
+         if (attributes().hasKey(InternalSubsetKey)) // only if via the xml parser; html parser will drop
+             accum.append(" [").append(attr(InternalSubsetKey)).append(']');
+         accum.append('>');
+     }
+ 
+ 
++    /**
++     * Appends an identifier as a quoted literal. Uses double quotes, or single quotes if the value itself contains a
++     * double quote, so that the identifier can't terminate its own literal early.
++     */
++    private static void appendQuoted(QuietAppendable accum, String value) {
++        char quote = value.indexOf('"') >= 0 ? '\'' : '"';
++        accum.append(' ').append(quote).append(value).append(quote);
++    }
++
+     private boolean has(final String attribute) {
+         return !StringUtil.isBlank(attr(attribute));
+     }
+diff --git a/src/test/java/org/jsoup/nodes/ElementTest.java b/src/test/java/org/jsoup/nodes/ElementTest.java
+index 229fe21..1f88d37 100644
+--- a/src/test/java/org/jsoup/nodes/ElementTest.java
++++ b/src/test/java/org/jsoup/nodes/ElementTest.java
+@@ -2792,6 +2792,17 @@ public class ElementTest {
+         assertEquals("<!--\n comment \n -->\n<!doctype html>\n<html>\n <head></head>\n <body></body>\n</html>", doc6.html());
+     }
+ 
++    @Test void doctypeSystemIdWithDoubleQuoteRoundTrips() {
++        String xml = "<!DOCTYPE root SYSTEM 'a\"b.dtd'>";
++        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
++        DocumentType doctype = (DocumentType) doc.childNode(0);
++        assertEquals("a\"b.dtd", doctype.systemId());
++        assertEquals("<!DOCTYPE root SYSTEM 'a\"b.dtd'>", doctype.outerHtml());
++
++        Document reparsed = Jsoup.parse(doctype.outerHtml(), "", Parser.xmlParser());
++        assertEquals("a\"b.dtd", ((DocumentType) reparsed.childNode(0)).systemId());
++    }
++
+     @Test void textnodeInBlockIndent() {
+         String html ="<div>\nmsg \n </div>\n<div>\nmsg \n </div><div><div>msg</div></div><div>msg<p>msg</p></div>";
+         Document doc = Jsoup.parse(html);

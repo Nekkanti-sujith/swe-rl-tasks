@@ -1,0 +1,57 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 2031731..8d62c4b 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -79,13 +79,15 @@ class Cache(collections.abc.MutableMapping):
+             raise ValueError("value size must be non-negative")
+         if size > maxsize:
+             raise ValueError("value too large")
+-        if key not in self.__data or self.__size[key] < size:
+-            while self.__currsize + size > maxsize:
+-                self.popitem()
+-        if key in self.__data:
+-            diffsize = size - self.__size[key]
+-        else:
+-            diffsize = size
++        while True:
++            # recompute on each iteration, since popitem() may evict key
++            if key in self.__data:
++                diffsize = size - self.__size[key]
++            else:
++                diffsize = size
++            if self.__currsize + diffsize <= maxsize:
++                break
++            self.popitem()
+         self.__data[key] = value
+         self.__size[key] = size
+         self.__currsize += diffsize
+diff --git a/tests/__init__.py b/tests/__init__.py
+index a84f19e..cd2946b 100644
+--- a/tests/__init__.py
++++ b/tests/__init__.py
+@@ -301,6 +301,25 @@ class CacheTestMixin(_TestCaseProtocol):
+ 
+         self._test_getsizeof(Cache(maxsize=3))
+ 
++    def test_getsizeof_grow(self):
++        cache = self.Cache(maxsize=10, getsizeof=lambda x: x)
++        cache[3] = 3
++        cache[4] = 4
++
++        # growing an existing item only needs the size difference
++        cache[4] = 7
++        self.assertEqual(2, len(cache))
++        self.assertEqual(10, cache.currsize)
++        self.assertEqual(3, cache[3])
++        self.assertEqual(7, cache[4])
++
++        # growing beyond maxsize evicts the other item
++        cache[4] = 8
++        self.assertEqual(1, len(cache))
++        self.assertEqual(8, cache.currsize)
++        self.assertNotIn(3, cache)
++        self.assertEqual(8, cache[4])
++
+     def test_clear(self):
+         cache = self.Cache(maxsize=2)
+         cache.update({1: 1, 2: 2})

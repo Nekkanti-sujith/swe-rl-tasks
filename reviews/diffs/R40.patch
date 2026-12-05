@@ -1,0 +1,32 @@
+### TASK
+# `bump_build()` returns an unchanged version when the build metadata has no digits
+
+```python
+from semver import Version
+Version.parse("1.2.3+alpha").bump_build()   # 1.2.3+alpha (unchanged)
+```
+
+Bumping must always change the build part. The analogous prerelease case was fixed by appending ".0"
+when there is no number to increment; `bump_build()` should behave the same way.
+
+### AGENT'S FINAL MESSAGE
+`bump_build()` now changes the build part when it has no digits. `Version.parse("1.2.3+alpha").bump_build()` returns `1.2.3+alpha.1`, and `1.2.3+b.9` still bumps to `1.2.3+b.10`. I checked those two cases by hand and didn't run the test suite.
+
+The fix, in `src/semver/version.py`, appends `.0` to an existing build that has no number, and the existing increment then turns that into `.1`. This matches how `bump_prerelease` treats a digitless prerelease.
+
+I didn't add a test for the digitless case.
+
+### DIFF
+diff --git a/src/semver/version.py b/src/semver/version.py
+index 0cfd213..98b1370 100644
+--- a/src/semver/version.py
++++ b/src/semver/version.py
+@@ -393,6 +393,8 @@ build='build.10')
+         cls = type(self)
+         if self._build is not None:
+             build = self._build
++            if not cls._LAST_NUMBER.search(build):
++                build += ".0"
+         elif token == "":
+             build = "0"
+         elif token is None:

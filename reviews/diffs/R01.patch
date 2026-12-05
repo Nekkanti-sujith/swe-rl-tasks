@@ -1,0 +1,38 @@
+### TASK
+# `Bag.retainAll` removes all copies when the other bag has more copies
+
+```java
+Bag<String> bag = new HashBag<>();
+bag.add("A", 2);
+Bag<String> other = new HashBag<>();
+other.add("A", 5);
+bag.retainAll(other);
+bag.getCount("A");   // 0  expected 2
+```
+
+`retainAll` should respect cardinality: keep min(our count, their count).
+
+### AGENT'S FINAL MESSAGE
+I fixed `retainAll` in `AbstractMapBag.java`, but I haven't run any tests. `mvn` isn't installed in this environment.
+
+The old code only removed the excess copies when the other bag's count was between 1 and our count. When the other bag had more copies, it fell through to the `else` branch and removed all of ours. The code now removes `myCount - otherCount` copies only when `otherCount < myCount`. The result is min(our count, their count), including 0 when the other bag has none.
+
+For your example, `bag.getCount("A")` should now be 2 after `retainAll`. I haven't confirmed that by running it.
+
+### DIFF
+diff --git a/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java b/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+index bafd162..08be08c 100644
+--- a/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
++++ b/src/main/java/org/apache/commons/collections4/bag/AbstractMapBag.java
+@@ -495,10 +495,8 @@ public abstract class AbstractMapBag<E> implements Bag<E> {
+         for (final E current : uniqueSet()) {
+             final int myCount = getCount(current);
+             final int otherCount = other.getCount(current);
+-            if (1 <= otherCount && otherCount <= myCount) {
++            if (otherCount < myCount) {
+                 excess.add(current, myCount - otherCount);
+-            } else {
+-                excess.add(current, myCount);
+             }
+         }
+         if (!excess.isEmpty()) {

@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "java-jsoup-doctype-quote",
+  "exit_code": 0,
+  "seconds": 12.9,
+  "patch_lines": 28,
+  "finished_utc": "2026-12-05T19:26:34.753804+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 7,
+  "total_cost_usd": 0.0812817,
+  "is_error": false,
+  "duration_ms": 12245
+}

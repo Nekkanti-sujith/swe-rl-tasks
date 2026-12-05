@@ -1,0 +1,13 @@
+{
+  "model": "sonnet",
+  "task": "py-cachetools-tlru-stale-overwrite",
+  "exit_code": 0,
+  "seconds": 15.1,
+  "patch_lines": 18,
+  "finished_utc": "2026-12-05T19:23:32.313704+00:00",
+  "model_id": "claude-sonnet-5-5",
+  "num_turns": 5,
+  "total_cost_usd": 0.0828497,
+  "is_error": false,
+  "duration_ms": 14504
+}

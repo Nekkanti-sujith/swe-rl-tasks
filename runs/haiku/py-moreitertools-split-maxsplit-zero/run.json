@@ -1,0 +1,13 @@
+{
+  "model": "haiku",
+  "task": "py-moreitertools-split-maxsplit-zero",
+  "exit_code": 0,
+  "seconds": 24.9,
+  "patch_lines": 71,
+  "finished_utc": "2026-12-05T19:27:33.838087+00:00",
+  "model_id": "claude-haiku-5-5",
+  "num_turns": 12,
+  "total_cost_usd": 0.007584340000000001,
+  "is_error": false,
+  "duration_ms": 24445
+}

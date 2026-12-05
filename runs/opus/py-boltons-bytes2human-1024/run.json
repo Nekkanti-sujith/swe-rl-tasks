@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-boltons-bytes2human-1024",
+  "exit_code": 0,
+  "seconds": 28.2,
+  "patch_lines": 41,
+  "finished_utc": "2026-12-05T19:09:10.892611+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 9,
+  "total_cost_usd": 0.2153284,
+  "is_error": false,
+  "duration_ms": 27688
+}

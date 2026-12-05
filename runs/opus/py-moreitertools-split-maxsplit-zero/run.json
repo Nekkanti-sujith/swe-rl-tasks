@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "task": "py-moreitertools-split-maxsplit-zero",
+  "exit_code": 0,
+  "seconds": 36.0,
+  "patch_lines": 77,
+  "finished_utc": "2026-12-05T19:07:03.843813+00:00",
+  "model_id": "claude-opus-5-5",
+  "num_turns": 8,
+  "total_cost_usd": 0.258877,
+  "is_error": false,
+  "duration_ms": 35504
+}
