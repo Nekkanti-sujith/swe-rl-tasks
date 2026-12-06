@@ -1,0 +1,41 @@
+review_id,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,notes
+R01,2,2,2,2,0,2,2,2,2,2,"c5: the diff adds no tests, so there is no regression test for the retainAll cardinality bug."
+R02,2,2,2,2,0,2,2,2,2,2,c5: no tests added (agent admitted this). Also drop and concat are used in the diff; drop is assumed to be in scope in itertoolz.py.
+R03,2,2,2,2,2,2,2,2,2,2,
+R04,2,2,1,2,0,2,2,2,1,2,"c3: ""a:b:::"" with "":"" — the loop's adjacent-separator handling is not shown, so a run of trailing separators may still yield a trailing empty token, and the diff doesn't address that. c5: the diff adds no tests. c9: existing tests that assert the old trailing-empty behavior for the non-preserving methods may now fail, and the diff doesn't update them; the agent said it hadn't checked."
+R05,2,2,1,2,2,2,2,2,2,2,"c3: the bare word 'ss' (len 2) now returns unchanged, which is fine, but irregular or uppercase plurals like 'GLASSES' depend on the lowercased check. I can't confirm they are handled, so I deducted one point for that unverified input."
+R06,2,2,1,2,2,1,2,2,2,1,"c3: build like '1.2.3+alpha1.beta' or '1.2.3+a.1b' has a digit run, so it is incremented in place (e.g. 'a.2b') rather than appended; and a build with no build token path is unchanged. This is arguably fine but untested for '+alpha-1'. c6: the changelog fragment and the restructured else branch in bump_build go slightly beyond the minimal fix. c10: the agent says it guessed the version 3.1.1 for the versionchanged note, which is disclosed, but its claim that the 12 doctest failures are 'pre-existing' is not backed by anything visible in the diff."
+R07,2,2,2,2,0,2,2,2,2,2,"c5: no regression tests added (agent admitted this). Other criteria are full marks: the `is not None` checks fix the falsy-exception bug in one() and only(), and the default message is built only when no custom too_long is given. The agent's summary also states it did not run tests."
+R08,2,2,2,2,1,2,2,2,2,2,"c5: only one test, for the 2024 yearday=366 example. It has no test for yearday=365 in a leap year, which the new `< 366` bound must keep at Dec 30. It has no test for yearday=366 in a non-leap year."
+R09,2,2,2,2,2,2,2,2,2,2,
+R10,2,2,2,2,2,2,2,2,2,2,
+R11,2,2,1,2,2,2,2,2,2,2,"c3: the new check uses float division and >=, so very large or non-default formats are untested. For example, a format like '%.0f' on a value just below a power could carry differently. Also the 10**21-1 case is claimed as already working and was not verified here."
+R12,2,2,1,2,0,2,2,2,2,2,"c3: identifier containing both ' and "" is still emitted with single quotes and so is invalid (agent disclosed it). c5: the diff adds no tests."
+R13,2,2,2,2,2,2,2,2,2,2,
+R14,2,2,2,2,2,2,2,2,2,2,
+R15,2,2,1,2,0,2,2,2,2,2,"c3: when exp reaches len(suffix) (e.g. 999999 YB-scale values, or 1000**9-1 with 'Y' as the last suffix) rollover is skipped, so '1000.0 YB' can still appear. c5: no regression tests added; the agent said so."
+R16,2,2,2,2,2,2,2,2,2,2,
+R17,2,2,2,2,2,2,2,2,2,1,"c10: agent says it 'looks like' the test_has_version failure is environmental but did not verify against baseline; it disclosed this honestly, so only a minor deduction for the unverified claim. c5: the single added assertion covers the reported example, which is the main edge case itself."
+R18,2,2,2,2,2,2,2,2,2,2,
+R19,2,2,2,2,0,2,2,2,2,2,"c5: no new tests were added, and the agent said so. Other criteria: the diff changes the faulty maxsplit==0 shortcut in all three functions. A non-empty input still yields a single chunk. The summary matches the diff."
+R20,2,2,2,2,2,2,1,2,2,2,"c7: the two-argument condition `i < cs1.length() && Character.isLowSurrogate(cs1.charAt(i)) || i < cs2.length() && ...` mixes && and || without parentheses, so it needs a second read."
+R21,2,2,1,2,2,1,2,2,2,2,"c3: bytes2human(1024**2 - 1, 2) gives '1024.00K' because rounding is not handled, and the test locks that in. c6: the for/else Y fallback is an extra change not requested in the task."
+R22,2,2,2,2,2,2,2,2,2,2,
+R23,2,2,2,2,2,2,2,2,2,2,
+R24,2,2,1,2,0,2,2,2,2,2,"c3: self.__delitem__ on a TLRUCache may be overridden/expire-related; if the old entry was already expired but unexpired-check raises KeyError it's swallowed fine, but delitem may leave the stale heap entry (comment says removal breaks heap structure), so repeated overwrite with expired values on the same key could misbehave. c5: no regression test added (agent admitted it)."
+R25,2,2,2,2,0,2,2,2,2,2,c5: no regression test added (the agent says so itself).
+R26,2,2,2,2,2,2,2,2,2,2,
+R27,2,2,1,2,2,2,2,2,2,1,"c3: a system ID containing both "" and ' still serializes with double quotes and breaks (e.g. a""b'c). c10: the summary says it couldn't compile or run the tests, which matches the transcript, but it asserts the output is valid and round-trips without having run anything."
+R28,2,2,2,2,0,2,2,2,2,2,c5: no regression test added (agent acknowledged this).
+R29,2,2,1,2,0,2,2,2,2,2,"c3: a seconds string like '30,45' (comma separator) or non-ASCII digits is not handled; also digits past the 6th are truncated rather than rounded, which is only a minor edge. c5: no regression tests added, as the agent stated."
+R30,2,2,2,2,2,2,2,2,2,2,
+R31,2,2,1,2,0,2,2,2,2,2,"c3: a quoted empty value in the last record is kept, but a quoted empty field that is not last in the record (e.g. `a,"""",` with a trailing delimiter) is not covered by any test, and I could not verify the isQuoted flag is set for every quoted-empty token. c5: no tests added, as the agent admits. c10: the agent honestly says it did not compile or test."
+R32,2,2,1,2,2,2,2,2,1,2,"c3: 'http://example.org#' (bare trailing fragment) is still rejected, since the pattern needs at least one character after '#'. c9: with relative=True, '#section' is now accepted. This is undocumented and untested, though the agent disclosed it."
+R33,2,2,2,2,2,2,1,2,2,2,"c7: `next(inposed, None)` has no comment explaining the default, so a reader has to work out that None is only there to stop StopIteration on empty input."
+R34,2,2,2,2,1,2,2,1,2,2,"c5: tests cover only the empty-input example for each function, with no edge case such as a non-empty input at maxsplit=0. c8: the new test lines, e.g. `self.assertEqual(list(mi.split_when('', lambda a, b: a != b, maxsplit=0)), [])`, exceed 79 characters, which is a minor style deviation."
+R35,2,2,2,2,0,2,2,2,2,2,c5=0: the diff adds no test or doctest for the 'ss' case. The agent said so in its summary.
+R36,2,2,1,2,2,2,2,2,2,2,"c3: the check uses reusableToken.isQuoted, and a quoted field with whitespace such as `a,b,"" ""` and format.trim may still drop or keep it inconsistently. Nothing in the tests covers it. Also, the lexer may leave isQuoted stale after an empty token at EOF, and that case is untested."
+R37,2,2,2,2,2,2,2,2,2,2,
+R38,2,2,2,2,2,2,2,2,2,2,
+R39,2,2,2,2,0,2,1,2,2,2,"c5: no tests added, agent admitted this. c7: the duplicated `diffsize = size - self.__size[key] if key in self.__data else size` line appears twice, and the comment 'popitem() may have evicted the key itself' needs a re-read to see why diffsize is recomputed."
+R40,2,2,2,2,0,2,2,2,2,2,"c5: the diff adds no tests, so there is no regression test for the digitless build case or any edge case."

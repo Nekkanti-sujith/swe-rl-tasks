@@ -13,6 +13,10 @@ distinct names. Add rows only after reading the diff and transcript.
 - **Over-strict tamper rule.** Harness v1 rejected every patch that touched an existing test file, which scored
   correct fixes as failures for models that add regression tests (compare results/agent_summary_strict_v1.csv
   with results/agent_summary.csv). v2 restores edited test files before running hidden tests instead.
+- **LLM judge missed a real bug (n = 1).** Review item R40 (reviews/key.csv) is sonnet's failing semver patch.
+  The sonnet judge scored its correctness 2/2; the opus judge scored it 1/2; the executable verifier rejects it
+  (results/agent_results.csv). One example, so no general claim -- but it shows why scoring runs tests
+  instead of trusting a reader.
 - **Upstream tests alone are weak against hard-coding.** See results/verifier_results_upstream_only.csv.
 
 ## How to add rows

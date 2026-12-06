@@ -60,12 +60,12 @@ Source: [agent_summary.csv](results/agent_summary.csv), [agent_summary_strict_v1
 
 ## Review rubric and agreement
 
-10 criteria scored 0/1/2 ([rubric.md](rubric.md)), on blind diffs. Reviewers: **TBD**
+10 criteria scored 0/1/2 ([rubric.md](rubric.md)), on blind diffs. Reviewers: two LLM judges (Claude opus and sonnet via claude -p), not humans; judges also authored some diffs. Calibration: rubric wording for c3, c7 and c9 tightened after inspecting the before-calibration disagreements (require a cited input/line/behaviour for any deduction), then both judges re-scored from scratch.
 
 | Stage | Diffs | Exact agreement | Cohen's kappa | Source |
 |---|---|---|---|---|
-| Before calibration | **TBD** | **TBD** | **TBD** | — |
-| After calibration | **TBD** | **TBD** | **TBD** | — |
+| Before calibration | 40 | 0.84 | 0.37 | [agreement_before.csv](results/agreement_before.csv) |
+| After calibration | 40 | 0.90 | 0.46 | [agreement_after.csv](results/agreement_after.csv) |
 
 ## Tasks
 
